@@ -9,11 +9,11 @@
  * `foco` es el punto horizontal que se conserva cuando el celular recorta los lados (0 a 1).
  */
 import type { ImageMetadata } from 'astro';
+import datosGaleria from './galeria.json';
 
-import jacuzziAtardecer from '../assets/fotos/jacuzzi-atardecer.jpg';
 // TODO(clienta): original en alta de esta foto. La del kit (720 × 1280) se reescaló x2 con
 // superresolución (FSRCNN) mientras tanto.
-import casaAmanecer from '../assets/fotos/casa-amanecer.jpg';
+import jacuzziAtardecer from '../assets/fotos/jacuzzi-atardecer.jpg';
 // fotos nuevas de la clienta (noviembre 2026)
 import portadaCasa from '../assets/fotos/portada-casa-atardecer.jpg';
 import casaNocheEstrellas from '../assets/fotos/casa-noche-estrellas.jpg';
@@ -36,32 +36,20 @@ export const flyer = {
   src: incluyeTodo,
   alt: 'Boat House Guatapé. Semana, lunes a jueves: $550.000 por pareja por noche. Fin de semana, viernes a domingo: $700.000 por pareja por noche. Check-in 3:00 p. m., check-out 12:00 m. Incluye: embalse de Guatapé, jacuzzi privado, ingredientes para el desayuno, kayak, cama queen, zona BBQ, wifi y TV, malla catamarán, cocina dotada, parlante JBL, paddle board y transporte en lancha. Mini-bar con bebidas y mecato con valor adicional.',
 };
-import casaCanoaPenol from '../assets/fotos/casa-canoa-penol.jpg';
-import terrazaDia from '../assets/fotos/terraza-dia.jpg';
 import jetskiPaddlePenol from '../assets/fotos/jetski-paddle-penol.jpg';
-import jacuzziPalma from '../assets/fotos/jacuzzi-palma-atardecer.jpg';
-import terrazaNoche from '../assets/fotos/terraza-noche.jpg';
 import camaPenol from '../assets/fotos/cama-penol.jpg';
 import livingCocina from '../assets/fotos/living-cocina.jpg';
 import casaCanoa from '../assets/fotos/casa-canoa.jpg';
 import sorpresaGlobos from '../assets/fotos/sorpresa-globos.jpg';
-import jacuzziDia from '../assets/fotos/jacuzzi-dia.jpg';
 import livingJacuzzi from '../assets/fotos/living-jacuzzi.jpg';
 import interiorNoche from '../assets/fotos/interior-noche.jpg';
-import camaCanoa from '../assets/fotos/cama-canoa.jpg';
-import jacuzziEspuma from '../assets/fotos/jacuzzi-espuma-atardecer.jpg';
 import cocinaCama from '../assets/fotos/cocina-cama.jpg';
-import camaSol from '../assets/fotos/cama-sol.jpg';
-import ventanalAtardecer from '../assets/fotos/ventanal-atardecer.jpg';
-import atardecerVentana from '../assets/fotos/atardecer-ventana.jpg';
 // provisorias del kit que siguen en uso (sin original de la clienta todavía)
 import aguaPaddle from '../assets/fotos/agua-paddle.jpg';
 // TODO(clienta): original de la lancha (esta sale de una captura de Instagram, reescalada x2)
 import lancha from '../assets/fotos/lancha.jpg';
 import aguaJetski from '../assets/fotos/agua-jetski.jpg';
-import gJacuzziNoche from '../assets/fotos/galeria-jacuzzi-noche.jpg';
 // del Instagram de la casa (sin el texto sobreimpreso y reescalada)
-import jacuzziNocheIg from '../assets/fotos/jacuzzi-noche-ig.jpg';
 
 export interface FotoTitulo {
   src: ImageMetadata;
@@ -153,34 +141,30 @@ export interface FotoGaleria {
   momento: Momento;
 }
 
-// orden pensado para alternar momentos y que no queden fotos parecidas juntas;
-// el jacuzzi al atardecer cierra la galería
-export const galeria: FotoGaleria[] = [
-  { src: casaCanoa, momento: 'dia', alt: 'La casa de dos niveles con su canoa blanca amarrada al deck.' },
-  { src: jacuzziNocheIg, momento: 'noche', alt: 'El jacuzzi iluminado en la cubierta de noche, con nubes sobre el embalse quieto.' },
-  { src: camaSol, momento: 'atardecer', alt: 'El sol bajando sobre el agua, visto desde la cama a través del ventanal.' },
-  { src: cocinaCama, momento: 'interior', alt: 'La cama y la cocina con muebles de madera, con una ventana abierta al bosque.' },
-  { src: terrazaNoche, momento: 'noche', alt: 'La terraza de noche con dos sillas, una palma y las luces de la baranda.' },
-  { src: jacuzziDia, momento: 'dia', alt: 'El jacuzzi de agua turquesa en la cubierta, bajo un cielo azul con nubes.' },
-  { src: ventanalAtardecer, momento: 'atardecer', alt: 'El ventanal con el logo de la casa reflejando el atardecer sobre el agua.' },
-  { src: livingJacuzzi, momento: 'interior', alt: 'El sofá frente al ventanal, con el jacuzzi, la malla y el Peñol afuera.' },
-  { src: interiorNoche, momento: 'noche', alt: 'Noche de película desde la cama, con velas en la cubierta y las luces del pueblo al fondo.' },
-  { src: terrazaDia, momento: 'dia', alt: 'La terraza de arriba con césped, parasol y una palma, frente al embalse.' },
-  { src: casaNocheEstrellas, momento: 'noche', alt: 'La casa flotante iluminada de noche bajo un cielo con estrellas, con las luces del pueblo reflejadas en el agua.' },
-  { src: lancha, momento: 'dia', alt: 'La lancha del traslado en el muelle, con la Piedra del Peñol al fondo.' },
-  { src: bano, momento: 'interior', alt: 'El baño con ducha, lavamanos de madera y ventanales altos con luz de la tarde.' },
-  { src: jacuzziEspuma, momento: 'atardecer', alt: 'Espuma desbordando el jacuzzi mientras el cielo se pone naranja sobre la orilla.' },
-  { src: camaCanoa, momento: 'interior', alt: 'La cama al sol con las puertas abiertas al embalse y la canoa justo afuera.' },
-  { src: casaCanoaPenol, momento: 'dia', alt: 'La casa flotante con su deck y la canoa, frente a la Piedra del Peñol.' },
-  { src: gJacuzziNoche, momento: 'noche', alt: 'Jacuzzi iluminado en la cubierta, con la orilla oscura y unas pocas luces al fondo.' },
-  { src: atardecerVentana, momento: 'atardecer', alt: 'La puerta abierta al atardecer, con la montaña y el agua dorada.' },
-  { src: jetskiPaddlePenol, momento: 'dia', alt: 'Jet skis amarrados junto a la casa y el paddle board, con el Peñol a lo lejos.' },
-  { src: aguaPaddle, momento: 'dia', alt: 'Una huésped de espaldas sobre el paddle board en el agua verde del embalse.' },
-  { src: sorpresaGlobos, momento: 'interior', alt: 'La cama decorada para una sorpresa, con globos de corazón y vista al agua.' },
-  { src: casaAmanecer, momento: 'atardecer', alt: 'La casa flotante al amanecer, con la palma en la terraza y el cielo rosado sobre el embalse.' },
-  { src: jacuzziPalma, momento: 'atardecer', alt: 'Jacuzzi lleno de espuma junto al ventanal, con el cielo rosado del atardecer sobre el agua.' },
-  { src: jacuzziAtardecer, momento: 'atardecer', alt: 'El jacuzzi encendido en la cubierta al atardecer, con el embalse quieto y la orilla en sombra.' },
-];
+// La galería se edita desde el panel (Pages CMS) en src/data/galeria.json:
+// cada foto es un archivo de src/assets/fotos, su momento y su descripción.
+// El orden del archivo es el orden en la página.
+const archivos = import.meta.glob<ImageMetadata>(
+  '../assets/fotos/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  { eager: true, import: 'default' },
+);
+const porNombre = new Map(
+  Object.entries(archivos).map(([ruta, img]) => [ruta.split('/').pop()!.toLowerCase(), img]),
+);
+const momentos: Momento[] = ['dia', 'atardecer', 'noche', 'interior'];
+
+export const galeria: FotoGaleria[] = datosGaleria.fotos.flatMap((f) => {
+  // el panel puede guardar la ruta completa o solo el nombre: se busca por nombre
+  const nombre = decodeURIComponent(String(f.foto ?? '').split('/').pop() ?? '').toLowerCase();
+  const src = porNombre.get(nombre);
+  if (!src) {
+    console.warn(`[galería] no se encontró la foto "${f.foto}" en src/assets/fotos; se omite.`);
+    return [];
+  }
+  const momento = momentos.includes(f.momento as Momento) ? (f.momento as Momento) : 'interior';
+  const alt = String(f.descripcion ?? '').trim() || 'Una foto de Boat House Guatapé.';
+  return [{ src, momento, alt }];
+});
 
 /**
  * Qué incluye: la foto que acompaña a cada ítem mientras la lista se recorre.

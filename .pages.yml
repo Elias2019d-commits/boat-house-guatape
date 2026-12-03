@@ -1,0 +1,46 @@
+# Panel de edición para la clienta (Pages CMS: https://app.pagescms.org).
+# Edita solo la galería: subir fotos, ordenarlas, elegir su momento y describirlas.
+# Se trabaja en la rama `edicion`; lo publica Elias al pasarla a `main`.
+
+media:
+  input: src/assets/fotos
+  output: src/assets/fotos
+
+content:
+  - name: galeria
+    label: Galería
+    type: file
+    path: src/data/galeria.json
+    format: json
+    fields:
+      - name: fotos
+        label: Fotos de la galería
+        description: Arrastra para cambiar el orden. La primera es la que se ve primero en la página.
+        type: object
+        list: true
+        fields:
+          - name: foto
+            label: Foto
+            description: Sube la foto en la mejor calidad que tengas (JPG o PNG, no HEIC).
+            type: image
+            required: true
+          - name: momento
+            label: Momento
+            description: En qué filtro de la galería aparece.
+            type: select
+            required: true
+            options:
+              values:
+                - value: dia
+                  label: Día
+                - value: atardecer
+                  label: Atardecer
+                - value: noche
+                  label: Noche
+                - value: interior
+                  label: Interior
+          - name: descripcion
+            label: Qué se ve en la foto
+            description: Una frase corta, por ejemplo "El jacuzzi encendido al atardecer". La leen Google y las personas con lectores de pantalla.
+            type: string
+            required: true
