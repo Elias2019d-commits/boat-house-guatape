@@ -256,3 +256,33 @@ html.cielo-activo .seccion { background: transparent; }
   color: var(--bruma);
 }
 
+
+/* ---------- aviso de borrador (solo en /borrador/) ---------- */
+.borrador-aviso {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 1000;
+  translate: -50% 0;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ocaso);
+  color: var(--noche);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.5);
+}
+
+.borrador-aviso span {
+  font-weight: 400;
+}
+
+@media (max-width: 599px) {
+  .borrador-aviso span {
+    display: none;
+  }
+}

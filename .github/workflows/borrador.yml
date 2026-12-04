@@ -1,0 +1,19 @@
+name: Actualizar el borrador
+
+# Cuando la clienta guarda en el panel (rama `edicion`), vuelve a publicar el sitio
+# desde main para que /borrador/ muestre sus cambios. La página publicada no cambia.
+
+on:
+  push:
+    branches: [edicion]
+
+permissions:
+  actions: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main

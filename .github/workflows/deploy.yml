@@ -1,5 +1,9 @@
 name: Publicar en GitHub Pages
 
+# Publica la página (rama main) y, en /borrador/, la versión de la rama `edicion`,
+# que es la que edita la clienta desde el panel. Un cambio en `edicion` lo dispara
+# a través de borrador.yml (el entorno github-pages solo acepta publicar desde main).
+
 on:
   push:
     branches: [main]
@@ -19,16 +23,49 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # la página publicada: siempre desde main
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: principal
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - uses: withastro/action@v4
+          cache-dependency-path: principal/package-lock.json
+      - name: Armar la página
+        working-directory: principal
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      # el borrador: desde la rama edicion, si existe
+      - name: Buscar la rama edicion
+        id: edicion
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}" edicion > /dev/null; then
+            echo "existe=si" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.edicion.outputs.existe == 'si'
         with:
-          package-manager: npm
+          ref: edicion
+          path: borrador
+      - name: Armar el borrador
+        if: steps.edicion.outputs.existe == 'si'
+        working-directory: borrador
+        env:
+          PUBLIC_BORRADOR: '1'
+        run: |
+          npm ci
+          npm run build
+          rm -rf ../principal/dist/borrador
+          cp -r dist ../principal/dist/borrador
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: principal/dist
 
   deploy:
     needs: build
