@@ -1,149 +1,149 @@
 {
   "fotos": [
     {
-      "foto": "casa-canoa.jpg",
+      "foto": "src/assets/fotos/casa-canoa.jpg",
       "momento": "dia",
       "descripcion": "La casa de dos niveles con su canoa blanca amarrada al deck."
     },
     {
-      "foto": "video-atardecer.jpg",
+      "foto": "src/assets/fotos/video-atardecer.jpg",
       "video": "atardecer.mp4",
       "momento": "atardecer",
       "descripcion": "Video: la casa flotante amarrada a la orilla mientras el cielo se pone naranja sobre el embalse."
     },
     {
-      "foto": "jacuzzi-noche-ig.jpg",
+      "foto": "src/assets/fotos/jacuzzi-noche-ig.jpg",
       "momento": "noche",
       "descripcion": "El jacuzzi iluminado en la cubierta de noche, con nubes sobre el embalse quieto."
     },
     {
-      "foto": "cama-sol.jpg",
+      "foto": "src/assets/fotos/cama-sol.jpg",
       "momento": "atardecer",
       "descripcion": "El sol bajando sobre el agua, visto desde la cama a través del ventanal."
     },
     {
-      "foto": "cocina-cama.jpg",
+      "foto": "src/assets/fotos/cocina-cama.jpg",
       "momento": "interior",
       "descripcion": "La cama y la cocina con muebles de madera, con una ventana abierta al bosque."
     },
     {
-      "foto": "terraza-noche.jpg",
+      "foto": "src/assets/fotos/terraza-noche.jpg",
       "momento": "noche",
       "descripcion": "La terraza de noche con dos sillas, una palma y las luces de la baranda."
     },
     {
-      "foto": "jacuzzi-dia.jpg",
+      "foto": "src/assets/fotos/jacuzzi-dia.jpg",
       "momento": "dia",
       "descripcion": "El jacuzzi de agua turquesa en la cubierta, bajo un cielo azul con nubes."
     },
     {
-      "foto": "casa-noche-jetski.jpg",
+      "foto": "src/assets/fotos/casa-noche-jetski.jpg",
       "momento": "noche",
       "descripcion": "La casa iluminada de noche con el jet ski y el paddle board, bajo un cielo de nubes y estrellas, con las luces del pueblo al fondo."
     },
     {
-      "foto": "ventanal-atardecer.jpg",
+      "foto": "src/assets/fotos/ventanal-atardecer.jpg",
       "momento": "atardecer",
       "descripcion": "El ventanal con el logo de la casa reflejando el atardecer sobre el agua."
     },
     {
-      "foto": "living-jacuzzi.jpg",
+      "foto": "src/assets/fotos/living-jacuzzi.jpg",
       "momento": "interior",
       "descripcion": "El sofá frente al ventanal, con el jacuzzi, la malla y el Peñol afuera."
     },
     {
-      "foto": "interior-noche.jpg",
+      "foto": "src/assets/fotos/interior-noche.jpg",
       "momento": "noche",
       "descripcion": "Noche de película desde la cama, con velas en la cubierta y las luces del pueblo al fondo."
     },
     {
-      "foto": "terraza-dia.jpg",
+      "foto": "src/assets/fotos/terraza-dia.jpg",
       "momento": "dia",
       "descripcion": "La terraza de arriba con césped, parasol y una palma, frente al embalse."
     },
     {
-      "foto": "casa-noche-estrellas.jpg",
+      "foto": "src/assets/fotos/casa-noche-estrellas.jpg",
       "momento": "noche",
       "descripcion": "La casa flotante iluminada de noche bajo un cielo con estrellas, con las luces del pueblo reflejadas en el agua."
     },
     {
-      "foto": "lancha.jpg",
+      "foto": "src/assets/fotos/lancha.jpg",
       "momento": "dia",
       "descripcion": "La lancha del traslado en el muelle, con la Piedra del Peñol al fondo."
     },
     {
-      "foto": "video-noche.jpg",
+      "foto": "src/assets/fotos/video-noche.jpg",
       "video": "noche.mp4",
       "momento": "noche",
       "descripcion": "Video: la casa iluminada de noche vista desde el agua, con una pareja bailando adentro."
     },
     {
-      "foto": "chaleco-paddle.jpg",
+      "foto": "src/assets/fotos/chaleco-paddle.jpg",
       "momento": "dia",
       "descripcion": "Un chaleco salvavidas con el logo de Boat House frente al paddle board, con el jet ski en el agua."
     },
     {
-      "foto": "bano.jpg",
+      "foto": "src/assets/fotos/bano.jpg",
       "momento": "interior",
       "descripcion": "El baño con ducha, lavamanos de madera y ventanales altos con luz de la tarde."
     },
     {
-      "foto": "jacuzzi-espuma-atardecer.jpg",
+      "foto": "src/assets/fotos/jacuzzi-espuma-atardecer.jpg",
       "momento": "atardecer",
       "descripcion": "Espuma desbordando el jacuzzi mientras el cielo se pone naranja sobre la orilla."
     },
     {
-      "foto": "cama-canoa.jpg",
+      "foto": "src/assets/fotos/cama-canoa.jpg",
       "momento": "interior",
       "descripcion": "La cama al sol con las puertas abiertas al embalse y la canoa justo afuera."
     },
     {
-      "foto": "casa-atardecer-orilla.jpg",
+      "foto": "src/assets/fotos/casa-atardecer-orilla.jpg",
       "momento": "atardecer",
       "descripcion": "La casa flotante con el paddle board y la canoa, vista desde la orilla mientras cae el atardecer."
     },
     {
-      "foto": "casa-canoa-penol.jpg",
+      "foto": "src/assets/fotos/casa-canoa-penol.jpg",
       "momento": "dia",
       "descripcion": "La casa flotante con su deck y la canoa, frente a la Piedra del Peñol."
     },
     {
-      "foto": "galeria-jacuzzi-noche.jpg",
+      "foto": "src/assets/fotos/galeria-jacuzzi-noche.jpg",
       "momento": "noche",
       "descripcion": "Jacuzzi iluminado en la cubierta, con la orilla oscura y unas pocas luces al fondo."
     },
     {
-      "foto": "atardecer-ventana.jpg",
+      "foto": "src/assets/fotos/atardecer-ventana.jpg",
       "momento": "atardecer",
       "descripcion": "La puerta abierta al atardecer, con la montaña y el agua dorada."
     },
     {
-      "foto": "jetski-paddle-penol.jpg",
+      "foto": "src/assets/fotos/jetski-paddle-penol.jpg",
       "momento": "dia",
       "descripcion": "Jet skis amarrados junto a la casa y el paddle board, con el Peñol a lo lejos."
     },
     {
-      "foto": "agua-paddle.jpg",
+      "foto": "src/assets/fotos/agua-paddle.jpg",
       "momento": "dia",
       "descripcion": "Una huésped de espaldas sobre el paddle board en el agua verde del embalse."
     },
     {
-      "foto": "sorpresa-globos.jpg",
+      "foto": "src/assets/fotos/sorpresa-globos.jpg",
       "momento": "interior",
       "descripcion": "La cama decorada para una sorpresa, con globos de corazón y vista al agua."
     },
     {
-      "foto": "casa-amanecer.jpg",
+      "foto": "src/assets/fotos/casa-amanecer.jpg",
       "momento": "atardecer",
       "descripcion": "La casa flotante al amanecer, con la palma en la terraza y el cielo rosado sobre el embalse."
     },
     {
-      "foto": "jacuzzi-palma-atardecer.jpg",
+      "foto": "src/assets/fotos/jacuzzi-palma-atardecer.jpg",
       "momento": "atardecer",
       "descripcion": "Jacuzzi lleno de espuma junto al ventanal, con el cielo rosado del atardecer sobre el agua."
     },
     {
-      "foto": "jacuzzi-atardecer.jpg",
+      "foto": "src/assets/fotos/jacuzzi-atardecer.jpg",
       "momento": "atardecer",
       "descripcion": "El jacuzzi encendido en la cubierta al atardecer, con el embalse quieto y la orilla en sombra."
     }
