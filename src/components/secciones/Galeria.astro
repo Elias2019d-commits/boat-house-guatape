@@ -104,7 +104,7 @@ const fotos = await Promise.all(
       {
         fotos.map((f, i) => (
           <li class="tira__item" data-momento={f.momento} style={`--r:${f.ratio.toFixed(3)}`}>
-            <button type="button" class="tira__boton" data-abrir={i} data-grande={f.grande} data-alt={f.alt}>
+            <button type="button" class="tira__boton" data-abrir={i} data-grande={f.grande} data-alt={f.alt} data-video={f.video}>
               <span class="tira__marco">
                 <Picture
                   src={f.src}
@@ -114,6 +114,9 @@ const fotos = await Promise.all(
                   sizes={`(min-width: 900px) ${Math.round(Math.max(496, 620 * f.ratio) * 1.14)}px, ${Math.round(Math.max(78, 97.5 * f.ratio))}vw`}
                   quality={80}
                 />
+                {f.video && (
+                  <video class="tira__video" data-src={f.video} muted loop playsinline preload="none" aria-hidden="true" />
+                )}
               </span>
             </button>
           </li>
@@ -131,6 +134,7 @@ const fotos = await Promise.all(
   <dialog class="visor" data-visor aria-label="Foto ampliada" data-tono="oscuro">
     <figure class="visor__figura">
       <img class="visor__foto" src={fotos[0].grande} alt={fotos[0].alt} data-visor-foto loading="lazy" decoding="async" />
+      <video class="visor__foto" data-visor-video muted loop playsinline hidden></video>
       <figcaption class="visor__pie">
         <span data-visor-alt></span>
         <span class="visor__pos" data-visor-pos></span>
@@ -647,6 +651,11 @@ const fotos = await Promise.all(
     transition: opacity var(--d-corta) var(--ease-out);
   }
 
+  /* la foto o el clip: el que no corresponde se oculta del todo */
+  .visor__foto[hidden] {
+    display: none;
+  }
+
   .visor__pie {
     display: flex;
     gap: var(--s-5);
@@ -708,10 +717,26 @@ const fotos = await Promise.all(
   }
   /* ---------- pista: en desktop el scroll vertical mueve la tira ---------- */
   .tira__marco {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
     overflow: hidden;
+  }
+
+  /* el clip aparece sobre su primer cuadro recién cuando empieza a reproducirse */
+  .tira__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 700ms var(--ease-out);
+  }
+
+  .tira__video.andando {
+    opacity: 1;
   }
 
   .pista__pie {
@@ -751,7 +776,8 @@ const fotos = await Promise.all(
     will-change: transform;
   }
 
-  .pista.fija .tira__boton :global(img) {
+  .pista.fija .tira__boton :global(img),
+  .pista.fija .tira__video {
     transform: scale(1.14);
   }
 
@@ -903,9 +929,35 @@ const fotos = await Promise.all(
   tira.addEventListener('scroll', flechas, { passive: true });
   flechas();
 
+  // ---------- clips: cargan y se reproducen solo mientras están a la vista ----------
+  // sin movimiento reducido ni ahorro de datos: ahí queda la foto quieta
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const conVideo = !document.documentElement.classList.contains('suave') && !ahorro;
+  if (conVideo) {
+    const clips = new IntersectionObserver(
+      (es) => {
+        for (const e of es) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (!v.src) v.src = v.dataset.src!;
+            v.play().catch(() => {});
+          } else if (!v.paused) {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: '0px 25% 0px 25%', threshold: 0.25 },
+    );
+    tira.querySelectorAll<HTMLVideoElement>('.tira__video').forEach((v) => {
+      v.addEventListener('playing', () => v.classList.add('andando'), { once: true });
+      clips.observe(v);
+    });
+  }
+
   // visor
   const visor = document.querySelector<HTMLDialogElement>('[data-visor]')!;
   const foto = visor.querySelector<HTMLImageElement>('[data-visor-foto]')!;
+  const clip = visor.querySelector<HTMLVideoElement>('[data-visor-video]')!;
   const alt = visor.querySelector<HTMLElement>('[data-visor-alt]')!;
   const pos = visor.querySelector<HTMLElement>('[data-visor-pos]')!;
   let lista: HTMLButtonElement[] = [];
@@ -915,6 +967,18 @@ const fotos = await Promise.all(
   function mostrar(i: number) {
     actual = (i + lista.length) % lista.length;
     const b = lista[actual];
+    const video = conVideo ? b.dataset.video : undefined;
+    foto.hidden = Boolean(video);
+    clip.hidden = !video;
+    if (video) {
+      clip.poster = b.dataset.grande!;
+      clip.src = video;
+      clip.setAttribute('aria-label', b.dataset.alt!);
+      clip.play().catch(() => {});
+    } else {
+      clip.pause();
+      clip.removeAttribute('src');
+    }
     foto.src = b.dataset.grande!;
     foto.alt = b.dataset.alt!;
     alt.textContent = b.dataset.alt!;
@@ -935,7 +999,8 @@ const fotos = await Promise.all(
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
-    if (doc.startViewTransition && document.documentElement.classList.contains('movido')) {
+    // los clips abren directo: la transición morfea imágenes, no video
+    if (doc.startViewTransition && document.documentElement.classList.contains('movido') && !(conVideo && b.dataset.video)) {
       // la miniatura ya está cargada: se usa primero y después se cambia por la grande
       mini.style.viewTransitionName = 'foto-abierta';
       const vt = doc.startViewTransition(() => {
@@ -956,6 +1021,7 @@ const fotos = await Promise.all(
   });
 
   visor.addEventListener('close', () => {
+    clip.pause();
     document.documentElement.style.overflow = '';
     origen?.focus();
   });
@@ -1013,7 +1079,8 @@ const fotos = await Promise.all(
       if (b.right < -200 || b.left > innerWidth + 200) continue;
       const d = (b.left + b.width / 2 - centro) / innerWidth;
       // se mueve la foto misma, sin pasar por una variable del padre
-      li.querySelector<HTMLElement>('.tira__boton img')!.style.transform = `translate3d(${(-d * 60).toFixed(1)}px, 0, 0) scale(1.14)`;
+      const t = `translate3d(${(-d * 60).toFixed(1)}px, 0, 0) scale(1.14)`;
+      li.querySelectorAll<HTMLElement>('.tira__boton img, .tira__video').forEach((m) => (m.style.transform = t));
     }
   }
 
@@ -1023,7 +1090,7 @@ const fotos = await Promise.all(
     if (!fija) {
       pista.style.height = '';
       tira.style.removeProperty('--x');
-      tira.querySelectorAll<HTMLElement>('.tira__boton img').forEach((i) => (i.style.transform = ''));
+      tira.querySelectorAll<HTMLElement>('.tira__boton img, .tira__video').forEach((i) => (i.style.transform = ''));
       return;
     }
     const x = tira.style.getPropertyValue('--x');

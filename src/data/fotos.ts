@@ -139,10 +139,14 @@ export interface FotoGaleria {
   src: ImageMetadata;
   alt: string;
   momento: Momento;
+  /** clip en bucle (public/videos); la foto es su primer cuadro */
+  video?: string;
 }
 
 // La galería se edita desde el panel (Pages CMS) en src/data/galeria.json:
 // cada foto es un archivo de src/assets/fotos, su momento y su descripción.
+// `video` (opcional) es un clip de public/videos que reemplaza a la foto en la tira;
+// la foto queda como su primer cuadro mientras el video carga.
 // El orden del archivo es el orden en la página.
 const archivos = import.meta.glob<ImageMetadata>(
   '../assets/fotos/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
@@ -163,7 +167,9 @@ export const galeria: FotoGaleria[] = datosGaleria.fotos.flatMap((f) => {
   }
   const momento = momentos.includes(f.momento as Momento) ? (f.momento as Momento) : 'interior';
   const alt = String(f.descripcion ?? '').trim() || 'Una foto de Boat House Guatapé.';
-  return [{ src, momento, alt }];
+  const archivoVideo = 'video' in f && f.video ? String(f.video).split('/').pop() : '';
+  const video = archivoVideo ? `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}videos/${archivoVideo}` : undefined;
+  return [{ src, momento, alt, video }];
 });
 
 /**

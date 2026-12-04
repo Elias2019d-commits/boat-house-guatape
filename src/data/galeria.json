@@ -6,6 +6,12 @@
       "descripcion": "La casa de dos niveles con su canoa blanca amarrada al deck."
     },
     {
+      "foto": "video-atardecer.jpg",
+      "video": "atardecer.mp4",
+      "momento": "atardecer",
+      "descripcion": "Video: la casa flotante amarrada a la orilla mientras el cielo se pone naranja sobre el embalse."
+    },
+    {
       "foto": "jacuzzi-noche-ig.jpg",
       "momento": "noche",
       "descripcion": "El jacuzzi iluminado en la cubierta de noche, con nubes sobre el embalse quieto."
@@ -29,6 +35,11 @@
       "foto": "jacuzzi-dia.jpg",
       "momento": "dia",
       "descripcion": "El jacuzzi de agua turquesa en la cubierta, bajo un cielo azul con nubes."
+    },
+    {
+      "foto": "casa-noche-jetski.jpg",
+      "momento": "noche",
+      "descripcion": "La casa iluminada de noche con el jet ski y el paddle board, bajo un cielo de nubes y estrellas, con las luces del pueblo al fondo."
     },
     {
       "foto": "ventanal-atardecer.jpg",
@@ -61,6 +72,17 @@
       "descripcion": "La lancha del traslado en el muelle, con la Piedra del Peñol al fondo."
     },
     {
+      "foto": "video-noche.jpg",
+      "video": "noche.mp4",
+      "momento": "noche",
+      "descripcion": "Video: la casa iluminada de noche vista desde el agua, con una pareja bailando adentro."
+    },
+    {
+      "foto": "chaleco-paddle.jpg",
+      "momento": "dia",
+      "descripcion": "Un chaleco salvavidas con el logo de Boat House frente al paddle board, con el jet ski en el agua."
+    },
+    {
       "foto": "bano.jpg",
       "momento": "interior",
       "descripcion": "El baño con ducha, lavamanos de madera y ventanales altos con luz de la tarde."
@@ -74,6 +96,11 @@
       "foto": "cama-canoa.jpg",
       "momento": "interior",
       "descripcion": "La cama al sol con las puertas abiertas al embalse y la canoa justo afuera."
+    },
+    {
+      "foto": "casa-atardecer-orilla.jpg",
+      "momento": "atardecer",
+      "descripcion": "La casa flotante con el paddle board y la canoa, vista desde la orilla mientras cae el atardecer."
     },
     {
       "foto": "casa-canoa-penol.jpg",

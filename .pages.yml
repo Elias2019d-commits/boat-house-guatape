@@ -44,3 +44,8 @@ content:
             description: Una frase corta, por ejemplo "El jacuzzi encendido al atardecer". La leen Google y las personas con lectores de pantalla.
             type: string
             required: true
+          - name: video
+            label: Video
+            description: Lo carga Elias (los videos se comprimen antes de subirlos).
+            type: string
+            hidden: true
