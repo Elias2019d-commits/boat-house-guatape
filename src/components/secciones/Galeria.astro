@@ -117,6 +117,11 @@ const fotos = await Promise.all(
                 {f.video && (
                   <video class="tira__video" data-src={f.video} muted loop playsinline preload="none" aria-hidden="true" />
                 )}
+                {f.video && (
+                  <span class="tira__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                  </span>
+                )}
               </span>
             </button>
           </li>
@@ -739,6 +744,35 @@ const fotos = await Promise.all(
     opacity: 1;
   }
 
+  /* marca de video: visible mientras el clip está quieto (bajo consumo, ahorro de datos, movimiento reducido) */
+  .tira__play {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgb(19 32 29 / 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 1px rgb(246 247 243 / 0.18);
+    transition: opacity 500ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .tira__play svg {
+    width: 18px;
+    height: 18px;
+    margin-left: 2px;
+    fill: var(--espuma);
+  }
+
+  .tira__video.andando ~ .tira__play {
+    opacity: 0;
+  }
+
   .pista__pie {
     margin-top: var(--s-6);
   }
@@ -940,6 +974,7 @@ const fotos = await Promise.all(
           const v = e.target as HTMLVideoElement;
           if (e.isIntersecting) {
             if (!v.src) v.src = v.dataset.src!;
+            v.muted = true;
             v.play().catch(() => {});
           } else if (!v.paused) {
             v.pause();
@@ -967,14 +1002,17 @@ const fotos = await Promise.all(
   function mostrar(i: number) {
     actual = (i + lista.length) % lista.length;
     const b = lista[actual];
-    const video = conVideo ? b.dataset.video : undefined;
+    const video = b.dataset.video;
     foto.hidden = Boolean(video);
     clip.hidden = !video;
     if (video) {
       clip.poster = b.dataset.grande!;
       clip.src = video;
       clip.setAttribute('aria-label', b.dataset.alt!);
-      clip.play().catch(() => {});
+      clip.muted = true;
+      // con movimiento reducido, con controles para poder pausarlo
+      clip.controls = !conVideo;
+      clip.play().catch(() => (clip.controls = true));
     } else {
       clip.pause();
       clip.removeAttribute('src');
@@ -1000,7 +1038,7 @@ const fotos = await Promise.all(
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
     // los clips abren directo: la transición morfea imágenes, no video
-    if (doc.startViewTransition && document.documentElement.classList.contains('movido') && !(conVideo && b.dataset.video)) {
+    if (doc.startViewTransition && document.documentElement.classList.contains('movido') && !b.dataset.video) {
       // la miniatura ya está cargada: se usa primero y después se cambia por la grande
       mini.style.viewTransitionName = 'foto-abierta';
       const vt = doc.startViewTransition(() => {
