@@ -21,3 +21,6 @@ PROMPT-claude-code.md
 /assets/
 .impeccable/hook.cache.json
 /capturas
+
+# fotos procesadas (cache de GitHub Actions)
+.cache-astro

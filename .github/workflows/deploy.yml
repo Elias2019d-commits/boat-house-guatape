@@ -33,8 +33,16 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: principal/package-lock.json
+      # fotos ya procesadas en publicaciones anteriores (si no, cada vez tarda ~8 minutos)
+      - uses: actions/cache@v4
+        with:
+          path: .cache-astro
+          key: astro-${{ hashFiles('principal/src/assets/**', 'principal/package-lock.json') }}
+          restore-keys: astro-
       - name: Armar la página
         working-directory: principal
+        env:
+          ASTRO_CACHE_DIR: ${{ github.workspace }}/.cache-astro
         run: |
           npm ci
           npm test
@@ -58,6 +66,7 @@ jobs:
         working-directory: borrador
         env:
           PUBLIC_BORRADOR: '1'
+          ASTRO_CACHE_DIR: ${{ github.workspace }}/.cache-astro
         run: |
           # lo que editó la clienta, sobre lo último de main (código y fechas ocupadas)
           git config user.name "Panel Boat House"

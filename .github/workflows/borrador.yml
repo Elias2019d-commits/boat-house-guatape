@@ -39,9 +39,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/cache/restore@v4
+        if: steps.pedido.outputs.publicar == 'si'
+        with:
+          path: .cache-astro
+          key: astro-${{ hashFiles('src/assets/**', 'package-lock.json') }}
+          restore-keys: astro-
 
       - name: Pasar los cambios a main
         if: steps.pedido.outputs.publicar == 'si'
+        env:
+          ASTRO_CACHE_DIR: ${{ github.workspace }}/.cache-astro
         run: |
           git config user.name "Panel Boat House"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
