@@ -131,8 +131,47 @@ content:
             description: Escribe lo mismo que dice la imagen (precios, horarios, lo que incluye). Lo leen Google y los lectores de pantalla.
             type: text
       - { name: nota, label: Texto debajo de la imagen, type: string }
-      - { name: subtitulo, label: Subtítulo, type: string }
-      - { name: texto, label: Texto, type: text }
+      - name: experiencia
+        label: Una experiencia para dos
+        description: Los horarios de check-in y check-out se cambian en "Datos generales y contacto".
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: nota, label: Texto debajo del título, type: string }
+          - { name: incluyeTitulo, label: Título de lo que incluye, type: string }
+          - name: incluye
+            label: Lo que incluye
+            description: Cada uno aparece separado por un punto.
+            type: string
+            list: true
+      - name: disfrutar
+        label: Para disfrutar a tu manera
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: intro, label: Texto debajo del título, type: string }
+          - name: items
+            label: Opciones
+            type: object
+            list: true
+            fields:
+              - name: icono
+                label: Ícono
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: minibar, label: Mini-bar }
+                    - { value: bolsa, label: Bolsa }
+                    - { value: cubiertos, label: Cubiertos }
+                    - { value: cocina, label: Cocina }
+                    - { value: bbq, label: BBQ }
+                    - { value: jacuzzi, label: Jacuzzi }
+                    - { value: lancha, label: Lancha }
+                    - { value: reloj, label: Reloj }
+              - { name: titulo, label: Título, type: string, required: true }
+              - { name: texto, label: Texto, type: text }
+          - { name: cierre, label: Frase final, type: string }
       - { name: fotoGrande, component: fotoConDescripcion, label: Foto grande }
       - { name: fotoChica, component: fotoConDescripcion, label: Foto chica }
 

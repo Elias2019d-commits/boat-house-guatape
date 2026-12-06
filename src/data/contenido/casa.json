@@ -6,8 +6,40 @@
     "foto": "src/assets/fotos/incluye-todo.jpg",
     "descripcion": "Boat House Guatapé. Semana, lunes a jueves: $550.000 por pareja por noche. Fin de semana, viernes a domingo: $700.000 por pareja por noche. Check-in 3:00 p. m., check-out 12:00 m. Incluye: embalse de Guatapé, jacuzzi privado, ingredientes para el desayuno, kayak, cama queen, zona BBQ, wifi y TV, malla catamarán, cocina dotada, parlante JBL, paddle board y transporte en lancha. Mini-bar con bebidas y mecato con valor adicional."
   },
-  "subtitulo": "Dos niveles sobre el agua, solo para ustedes dos.",
-  "texto": "Ventanales de piso a techo, un jacuzzi privado en la cubierta y una terraza arriba con vista abierta al embalse y a la Piedra del Peñol. Adentro, cama queen y una cocina dotada.",
+  "experiencia": {
+    "titulo": "Una experiencia para dos",
+    "nota": "Por pareja, por noche.",
+    "incluyeTitulo": "Tu estadía incluye",
+    "incluye": [
+      "Jacuzzi privado",
+      "Desayuno",
+      "Transporte en lancha",
+      "Kayak y paddle",
+      "WiFi"
+    ]
+  },
+  "disfrutar": {
+    "titulo": "Para disfrutar a tu manera",
+    "intro": "Durante tu estadía tendrás:",
+    "items": [
+      {
+        "icono": "minibar",
+        "titulo": "Minibar disponible",
+        "texto": "Con bebidas y mecato para disfrutar durante tu estadía."
+      },
+      {
+        "icono": "bolsa",
+        "titulo": "Puedes traer tus alimentos",
+        "texto": "Tienes libertad de ingresar los alimentos que desees."
+      },
+      {
+        "icono": "cubiertos",
+        "titulo": "Servicio a domicilio",
+        "texto": "Contamos con diferentes opciones gastronómicas para pedir directamente a la casa bote."
+      }
+    ],
+    "cierre": "¡Tú eliges cómo disfrutar la experiencia!"
+  },
   "fotoGrande": {
     "foto": "src/assets/fotos/cama-penol.jpg",
     "descripcion": "La cama frente a los ventanales abiertos, con el sofá, el embalse y el Peñol al fondo."

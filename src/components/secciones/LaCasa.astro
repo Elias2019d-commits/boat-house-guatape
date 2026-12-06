@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import Icono from '../Icono.astro';
 import { casa, flyer } from '../../data/fotos';
 import precios from '../../data/precios.json';
 import { pesos } from '../../lib/precios';
@@ -7,6 +8,15 @@ import contenido from '../../data/contenido/casa.json';
 import general from '../../data/contenido/general.json';
 
 const base = precios.planes[0];
+
+type NombreIcono = Parameters<typeof Icono>[0]['nombre'];
+const iconosValidos = ['minibar', 'bolsa', 'cubiertos', 'lancha', 'jacuzzi', 'kayak', 'paddle', 'malla', 'bbq', 'cocina', 'wifi', 'parlante', 'cama', 'reloj'];
+const exp = contenido.experiencia;
+const dis = contenido.disfrutar;
+const incluyeLista = exp.incluye.map((t) => t.trim()).filter(Boolean);
+const disItems = dis.items
+  .filter((i) => i.titulo?.trim())
+  .map((i) => ({ ...i, icono: (iconosValidos.includes(i.icono) ? i.icono : 'mas') as NombreIcono }));
 ---
 
 <section id="la-casa" class="seccion" aria-labelledby="titulo-casa" data-momento="manana">
@@ -54,8 +64,47 @@ const base = precios.planes[0];
 
   <div class="marco seccion__cuerpo casa">
     <div class="casa__texto" data-revelar="grupo">
-      <p class="sub" data-emerge>{contenido.subtitulo}</p>
-      <p class="texto">{contenido.texto}</p>
+      <div class="estadia">
+        <h3 class="sub" data-emerge>{exp.titulo}</h3>
+        {exp.nota && <p class="estadia__nota">{exp.nota}</p>}
+        <dl class="estadia__horas">
+          <div>
+            <dt>Check-in</dt>
+            <dd>{general.checkin}</dd>
+          </div>
+          <div>
+            <dt>Check-out</dt>
+            <dd>{general.checkout}</dd>
+          </div>
+        </dl>
+        {
+          incluyeLista.length > 0 && (
+            <div class="estadia__incluye">
+              <h4>{exp.incluyeTitulo}</h4>
+              <p>{incluyeLista.join(' · ')}</p>
+            </div>
+          )
+        }
+      </div>
+
+      <div class="estadia">
+        <h3 class="sub">{dis.titulo}</h3>
+        {dis.intro && <p class="estadia__nota">{dis.intro}</p>}
+        <ul class="estadia__lista">
+          {
+            disItems.map((i) => (
+              <li>
+                <Icono nombre={i.icono} />
+                <div>
+                  <strong>{i.titulo}</strong>
+                  {i.texto && <span>{i.texto}</span>}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        {dis.cierre && <p class="estadia__cierre">{dis.cierre}</p>}
+      </div>
     </div>
 
     <figure class="casa__foto casa__foto--grande" data-revelar="foto">
@@ -305,9 +354,90 @@ const base = precios.planes[0];
     color: var(--noche);
   }
 
+  .casa__texto {
+    gap: var(--s-8);
+  }
+
   .casa__texto .sub {
     color: var(--embalse);
     max-width: 20ch;
+  }
+
+  .estadia {
+    display: grid;
+    gap: var(--s-4);
+    font-size: var(--t-texto);
+  }
+
+  .estadia__nota {
+    color: var(--agua);
+  }
+
+  .estadia__horas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+    padding-bottom: var(--s-5);
+    border-bottom: var(--linea);
+  }
+
+  .estadia__horas dt {
+    font-size: var(--t-detalle);
+    color: var(--agua);
+  }
+
+  .estadia__horas dd {
+    font-size: var(--t-sub);
+  }
+
+  .estadia__incluye {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .estadia__incluye h4,
+  .estadia__lista strong {
+    font-weight: 600;
+  }
+
+  .estadia__incluye p {
+    color: var(--agua);
+  }
+
+  .estadia__lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .estadia__lista li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: var(--s-3);
+    align-items: start;
+  }
+
+  .estadia__lista li :global(svg) {
+    margin-top: 0.15em;
+    color: var(--embalse);
+  }
+
+  .estadia__lista div {
+    display: grid;
+    gap: var(--s-1);
+  }
+
+  .estadia__lista span {
+    color: var(--agua);
+  }
+
+  .estadia__cierre {
+    padding-top: var(--s-5);
+    border-top: var(--linea);
+    font-size: var(--t-frase);
+    color: var(--embalse);
   }
 
   .casa__foto {
