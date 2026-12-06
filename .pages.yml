@@ -1,6 +1,6 @@
 # Panel de edición de la clienta (Pages CMS: https://app.pagescms.org).
 # Todo se guarda en la rama `edicion` y se ve en /borrador/. Para que llegue a la página de
-# verdad, ella entra a "Publicar", marca la casilla y guarda (ver .github/workflows/borrador.yml).
+# verdad, ella entra a "Publicar", activa el interruptor y guarda (ver .github/workflows/borrador.yml).
 # El diseño, los colores y el orden de las secciones no se editan desde acá.
 
 media:
@@ -54,7 +54,7 @@ content:
     fields:
       - name: publicar
         label: Sí, publicar
-        description: Marca la casilla y dale Guardar. En unos 3 minutos lo que ves en el borrador queda en la página de verdad. La casilla se desmarca sola cuando termina.
+        description: Activa el interruptor y dale Save (arriba a la derecha). En unos minutos lo que ves en el borrador queda en la página de verdad. El interruptor se apaga solo cuando termina.
         type: boolean
       - name: nota
         label: Qué cambiaste (opcional)
