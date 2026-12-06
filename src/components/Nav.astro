@@ -1,11 +1,18 @@
 ---
 import Logo from './Logo.astro';
+import general from '../data/contenido/general.json';
+import casa from '../data/contenido/casa.json';
+import incluye from '../data/contenido/incluye.json';
+import galeria from '../data/galeria.json';
+import preguntas from '../data/contenido/preguntas.json';
+import contacto from '../data/contenido/contacto.json';
 
+// los nombres del menú son los títulos de cada sección
 const links = [
-  { href: '#la-casa', texto: 'La casa' },
-  { href: '#que-incluye', texto: 'Qué incluye' },
-  { href: '#galeria', texto: 'Galería' },
-  { href: '#preguntas', texto: 'Preguntas' },
+  { href: '#la-casa', texto: casa.titulo },
+  { href: '#que-incluye', texto: incluye.titulo },
+  { href: '#galeria', texto: galeria.titulo },
+  { href: '#preguntas', texto: preguntas.titulo },
 ];
 ---
 
@@ -43,9 +50,9 @@ const links = [
   <nav aria-label="Menú" class="marco hoja__nav">
     <ul role="list">
       {links.map((l) => <li><a href={l.href} data-menu-link>{l.texto}</a></li>)}
-      <li><a href="#como-llegar" data-menu-link>Cómo llegar</a></li>
+      <li><a href="#como-llegar" data-menu-link>{contacto.titulo}</a></li>
     </ul>
-    <a href="#reserva" class="boton boton--ocaso" data-menu-link>Ver fechas disponibles</a>
+    <a href="#reserva" class="boton boton--ocaso" data-menu-link>{general.botonReservar}</a>
   </nav>
 </div>
 

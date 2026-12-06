@@ -1,0 +1,76 @@
+{
+  "titulo": "Qué incluye",
+  "fondo": {
+    "foto": "src/assets/fotos/living-penol.jpg",
+    "descripcion": "La sala con el sofá y los ventanales abiertos al jacuzzi, la malla y el embalse, con la Piedra del Peñol al fondo.",
+    "horizonte": 0.467,
+    "foco": 0.42
+  },
+  "subtitulo": "Por pareja, por noche.",
+  "adicional": "Con costo adicional: mini-bar con bebidas y mecato.",
+  "items": [
+    {
+      "icono": "lancha",
+      "texto": "Traslado en lancha",
+      "foto": "src/assets/fotos/lancha.jpg",
+      "descripcion": "La lancha del traslado amarrada al muelle, con la Piedra del Peñol al fondo.",
+      "encuadre": "50% 60%"
+    },
+    {
+      "icono": "jacuzzi",
+      "texto": "Jacuzzi privado",
+      "foto": "src/assets/fotos/jacuzzi-atardecer.jpg",
+      "descripcion": "El jacuzzi privado encendido en la cubierta, frente al atardecer.",
+      "encuadre": "50% 62%"
+    },
+    {
+      "icono": "kayak",
+      "texto": "Kayak",
+      "foto": "src/assets/fotos/casa-canoa.jpg",
+      "descripcion": "El kayak blanco amarrado al deck de la casa.",
+      "encuadre": "62% 70%"
+    },
+    {
+      "icono": "paddle",
+      "texto": "Paddle board",
+      "foto": "src/assets/fotos/agua-paddle.jpg",
+      "descripcion": "Una huésped sobre el paddle board en el embalse.",
+      "encuadre": "50% 62%"
+    },
+    {
+      "icono": "malla",
+      "texto": "Malla catamarán",
+      "foto": "src/assets/fotos/living-jacuzzi.jpg",
+      "descripcion": "La malla catamarán tendida sobre el agua junto a la cubierta.",
+      "encuadre": "20% 62%"
+    },
+    {
+      "icono": "bbq",
+      "texto": "Zona BBQ y parlante JBL",
+      "foto": "src/assets/fotos/zona-bbq.jpg",
+      "descripcion": "La zona BBQ en la terraza, con la parrilla, una mesa y vista al embalse.",
+      "encuadre": "60% 60%"
+    },
+    {
+      "icono": "cocina",
+      "texto": "Cocina dotada",
+      "foto": "src/assets/fotos/cocina-cama.jpg",
+      "descripcion": "La cocina dotada, con estufa, lavaplatos y nevera.",
+      "encuadre": "62% 55%"
+    },
+    {
+      "icono": "wifi",
+      "texto": "Wifi y TV",
+      "foto": "src/assets/fotos/interior-noche.jpg",
+      "descripcion": "La TV encendida de noche, vista desde la cama.",
+      "encuadre": "72% 40%"
+    },
+    {
+      "icono": "cama",
+      "texto": "Cama queen",
+      "foto": "src/assets/fotos/cama-penol.jpg",
+      "descripcion": "La cama queen frente a los ventanales y el Peñol.",
+      "encuadre": "50% 62%"
+    }
+  ]
+}

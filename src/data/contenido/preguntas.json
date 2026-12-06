@@ -1,0 +1,29 @@
+{
+  "titulo": "Preguntas",
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo se llega?",
+      "respuesta": "El traslado en lancha está incluido. Te pasamos el punto de encuentro por WhatsApp cuando confirmes tu reserva."
+    },
+    {
+      "pregunta": "¿Qué actividades incluye?",
+      "respuesta": "Kayak, paddle board y la malla catamarán, a la hora que quieras, además del jacuzzi privado. El jet ski va aparte, en el Extreme Plan."
+    },
+    {
+      "pregunta": "¿Tiene wifi?",
+      "respuesta": "Sí. La casa tiene wifi y TV."
+    },
+    {
+      "pregunta": "¿Hay dónde poner música?",
+      "respuesta": "Sí, hay un parlante JBL. Conectas tu celular y listo."
+    },
+    {
+      "pregunta": "¿Tenemos que llevar bebidas?",
+      "respuesta": "No hace falta. Hay mini-bar con bebidas y mecato, con costo adicional. Si quieres, también puedes llevar lo tuyo."
+    },
+    {
+      "pregunta": "Horarios",
+      "respuesta": "El check-in es a las 3:00 p. m. y el check-out a las 12:00 m."
+    }
+  ]
+}

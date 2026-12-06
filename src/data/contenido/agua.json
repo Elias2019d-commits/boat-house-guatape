@@ -1,0 +1,23 @@
+{
+  "titulo": "En el agua",
+  "fondo": {
+    "foto": "src/assets/fotos/jetski-paddle-penol.jpg",
+    "descripcion": "Dos jet ski amarrados junto a la casa y un paddle board apoyado en la pared, con el Peñol a lo lejos.",
+    "horizonte": 0.625,
+    "foco": 0.6
+  },
+  "subtitulo": "Kayak y paddle board incluidos, a la hora que quieras.",
+  "texto": "Salen desde la cubierta. Temprano, cuando el embalse está quieto, o al final de la tarde, con el sol bajando detrás de las montañas.",
+  "foto": {
+    "foto": "src/assets/fotos/agua-paddle.jpg",
+    "descripcion": "Una huésped de espaldas, arrodillada sobre un paddle board en el agua verde del embalse."
+  },
+  "jetski": {
+    "titulo": "Jet ski, aparte",
+    "texto": "Una hora de jet ski con sonido viene en el Extreme Plan. Las lanchas y los jet ski son de",
+    "aliado": "@nauticaguatape",
+    "enlace": "Ver el Extreme Plan",
+    "foto": "src/assets/fotos/agua-jetski.jpg",
+    "descripcion": "Jet skis junto a la casa flotante, con el Peñol a lo lejos."
+  }
+}

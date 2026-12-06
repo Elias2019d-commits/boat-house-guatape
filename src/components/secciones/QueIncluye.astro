@@ -2,41 +2,41 @@
 import { Picture } from 'astro:assets';
 import TituloAgua from '../TituloAgua.astro';
 import Icono from '../Icono.astro';
-import { titulos, incluyeFotos } from '../../data/fotos';
+import { titulos, incluyeItems } from '../../data/fotos';
+import contenido from '../../data/contenido/incluye.json';
+import general from '../../data/contenido/general.json';
 
-const incluye = [
-  { icono: 'lancha', texto: 'Traslado en lancha' },
-  { icono: 'jacuzzi', texto: 'Jacuzzi privado' },
-  { icono: 'kayak', texto: 'Kayak' },
-  { icono: 'paddle', texto: 'Paddle board' },
-  { icono: 'malla', texto: 'Malla catamarán' },
-  { icono: 'bbq', texto: 'Zona BBQ y parlante JBL' },
-  { icono: 'cocina', texto: 'Cocina dotada' },
-  { icono: 'wifi', texto: 'Wifi y TV' },
-  { icono: 'cama', texto: 'Cama queen' },
-] as const;
+type NombreIcono = Parameters<typeof Icono>[0]['nombre'];
+const iconos = ['lancha', 'jacuzzi', 'kayak', 'paddle', 'malla', 'bbq', 'cocina', 'wifi', 'parlante', 'cama', 'minibar', 'reloj'];
+const incluye = incluyeItems
+  .filter((i) => i.texto)
+  .map((i) => ({ ...i, icono: (iconos.includes(i.icono) ? i.icono : 'mas') as NombreIcono }));
 ---
 
 <section id="que-incluye" class="seccion" aria-labelledby="titulo-incluye" data-momento="dia">
-  <TituloAgua foto={titulos.incluye} texto="Qué incluye" id="titulo-incluye" alto="72svh" />
+  <TituloAgua foto={titulos.incluye} texto={contenido.titulo} id="titulo-incluye" alto="72svh" />
 
   <div class="marco seccion__cuerpo incluye">
     <div class="incluye__intro" data-revelar="grupo">
-      <p class="sub" data-emerge>Por pareja, por noche.</p>
+      <p class="sub" data-emerge>{contenido.subtitulo}</p>
       <dl class="horarios">
         <div>
           <dt>Check-in</dt>
-          <dd>3:00 p. m.</dd>
+          <dd>{general.checkin}</dd>
         </div>
         <div>
           <dt>Check-out</dt>
-          <dd>12:00 m.</dd>
+          <dd>{general.checkout}</dd>
         </div>
       </dl>
-      <p class="adicional">
-        <Icono nombre="minibar" />
-        <span>Con costo adicional: mini-bar con bebidas y mecato.</span>
-      </p>
+      {
+        contenido.adicional && (
+          <p class="adicional">
+            <Icono nombre="minibar" />
+            <span>{contenido.adicional}</span>
+          </p>
+        )
+      }
     </div>
 
     <!-- recorrido: al bajar por la lista, cada ítem se ilumina y la foto cambia -->
@@ -44,11 +44,11 @@ const incluye = [
       <figure class="visor-incluye" aria-hidden="true">
         {
           incluye.map((i, k) => {
-            const f = incluyeFotos[i.icono];
+            const f = i.foto;
             return (
               <div
                 class:list={['visor-incluye__foto', { arriba: k === 0 }]}
-                data-clave={i.icono}
+                data-clave={String(k)}
                 style={f?.pos ? `--pos:${f.pos}` : undefined}
               >
                 {f && (
@@ -74,7 +74,7 @@ const incluye = [
       <ul role="list" class="lista-incluye" data-revelar="grupo" data-dibujar>
         {
           incluye.map((i, k) => (
-            <li class:list={{ activa: k === 0 }} data-item={i.icono}>
+            <li class:list={{ activa: k === 0 }} data-item={String(k)}>
               <Icono nombre={i.icono} tam={28} />
               <span class="lista-incluye__texto">{i.texto}</span>
             </li>

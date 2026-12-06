@@ -1,5 +1,7 @@
 ---
 import resenas from '../../data/resenas.json';
+import general from '../../data/contenido/general.json';
+import { linkInstagram, usuario } from '../../lib/redes';
 
 interface Resena {
   texto: string;
@@ -7,7 +9,7 @@ interface Resena {
   fuente: string;
   url?: string;
 }
-const lista = resenas as Resena[];
+const lista = (resenas as Resena[]).filter((r) => r.texto?.trim());
 ---
 
 <section class="seccion resenas" aria-labelledby="titulo-resenas" data-momento="atardecer" data-tono="oscuro">
@@ -37,8 +39,8 @@ const lista = resenas as Resena[];
       }
     </ul>
     <p class="resenas__ig" data-revelar="sube">
-      Somos 20,7 mil en Instagram.
-      <a href="https://www.instagram.com/boat_house_guatape/" rel="noopener" target="_blank">Síguenos en @boat_house_guatape</a>
+      {general.seguidoresInstagram}
+      <a href={linkInstagram(general.instagram)} rel="noopener" target="_blank">Síguenos en @{usuario(general.instagram)}</a>
     </p>
   </div>
 </section>

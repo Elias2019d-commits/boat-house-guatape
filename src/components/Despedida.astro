@@ -3,7 +3,9 @@
  * Cierre de la página: la línea del agua cruza la pantalla de punta a punta y la frase
  * sale de ella con su reflejo ondulando. Mismo gesto que los títulos, sin foto.
  */
-const frase = 'Nos vemos sobre el agua.';
+import general from '../data/contenido/general.json';
+
+const frase = general.despedida.trim() || 'Nos vemos sobre el agua.';
 const palabras = frase.split(' ');
 ---
 
@@ -41,7 +43,7 @@ const palabras = frase.split(' ');
     <span class="despedida__linea" aria-hidden="true"></span>
   </div>
   <div class="marco despedida__accion">
-    <a class="boton boton--ocaso" data-iman href="#reserva">Ver fechas disponibles</a>
+    <a class="boton boton--ocaso" data-iman href="#reserva">{general.botonReservar}</a>
   </div>
 </div>
 

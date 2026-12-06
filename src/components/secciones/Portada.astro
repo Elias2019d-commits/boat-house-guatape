@@ -1,26 +1,29 @@
 ---
 import TituloAgua from '../TituloAgua.astro';
 import { titulos } from '../../data/fotos';
+import portada from '../../data/contenido/portada.json';
+import general from '../../data/contenido/general.json';
+
+// cada renglón del título es un grupo de palabras que sale junto
+const grupos = portada.titulo.map((t) => t.trim()).filter(Boolean);
 ---
 
 <section id="inicio" class="portada" aria-labelledby="titulo-portada" data-momento="manana" data-portada>
   <TituloAgua
     foto={titulos.portada}
-    texto="Vive una experiencia sobre el agua"
+    texto={grupos.join(' ')}
     nivel="h1"
     id="titulo-portada"
     alto="var(--alto-portada)"
     portada
-    grupos={['Vive una', 'experiencia', 'sobre el agua']}
+    grupos={grupos}
   />
   <!-- en el celular la bajada y el botón van debajo de la foto, para no taparla;
        desde 720 px se apoyan sobre el agua, al pie de la foto -->
   <div class="portada__pie">
     <div class="marco portada__fila">
-      <p class="portada__bajada">
-        Descubre una forma diferente de hospedarte en Guatapé. Una casa flotante privada, jacuzzi y una experiencia diseñada para dos.
-      </p>
-      <a href="#reserva" class="boton portada__boton" data-iman>Ver fechas disponibles</a>
+      <p class="portada__bajada">{portada.bajada}</p>
+      <a href="#reserva" class="boton portada__boton" data-iman>{general.botonReservar}</a>
     </div>
     <span class="portada__bajar" aria-hidden="true"></span>
   </div>

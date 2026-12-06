@@ -1,19 +1,67 @@
-name: Actualizar el borrador
+name: Panel (borrador y publicar)
 
-# Cuando la clienta guarda en el panel (rama `edicion`), vuelve a publicar el sitio
-# desde main para que /borrador/ muestre sus cambios. La página publicada no cambia.
+# Cada vez que la clienta guarda en el panel (rama `edicion`):
+# - se vuelve a armar el sitio para que /borrador/ muestre sus cambios;
+# - si marcó "Publicar" (src/data/publicar.json), sus cambios pasan a main y quedan en la
+#   página de verdad. Antes se prueban y se arma la página: si algo falla, no se publica nada.
+# El entorno github-pages solo acepta publicar desde main, por eso se llama a deploy.yml.
 
 on:
   push:
     branches: [edicion]
 
 permissions:
+  contents: write
   actions: write
 
+concurrency:
+  group: panel
+  cancel-in-progress: false
+
 jobs:
-  publicar:
+  panel:
     runs-on: ubuntu-latest
     steps:
-      - env:
+      - uses: actions/checkout@v4
+        with:
+          ref: edicion
+          fetch-depth: 0
+
+      - name: ¿Pidió publicar?
+        id: pedido
+        run: |
+          if [ "$(jq -r '.publicar' src/data/publicar.json 2>/dev/null)" = "true" ]; then
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.pedido.outputs.publicar == 'si'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasar los cambios a main
+        if: steps.pedido.outputs.publicar == 'si'
+        run: |
+          git config user.name "Panel Boat House"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # se desmarca "Publicar" para la próxima vez
+          jq '.publicar = false' src/data/publicar.json > /tmp/p.json && mv /tmp/p.json src/data/publicar.json
+          git commit -am "Panel: publicar" || true
+
+          git checkout -B main origin/main
+          git merge --no-edit edicion
+
+          npm ci
+          npm test
+          npm run build
+
+          git push origin main
+          # edicion queda igual a main (con lo último del código y de las fechas ocupadas)
+          git push origin main:edicion
+
+      - name: Armar y publicar el sitio
+        env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main

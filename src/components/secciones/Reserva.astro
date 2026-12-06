@@ -5,20 +5,20 @@ import TituloAgua from '../TituloAgua.astro';
 import { titulos, planes as fotosPlanes } from '../../data/fotos';
 import precios from '../../data/precios.json';
 import { pesos } from '../../lib/precios';
+import contenido from '../../data/contenido/reserva.json';
+import { linkWhatsapp } from '../../lib/redes';
+import general from '../../data/contenido/general.json';
 
-const ocasiones = ['aniversario', 'cumpleaños', 'pedida', 'solo porque sí'];
+const ocasiones = contenido.ocasiones.map((o) => o.trim()).filter(Boolean);
 ---
 
 <section id="reserva" class="seccion reserva" aria-labelledby="titulo-reserva" data-momento="noche" data-tono="oscuro">
-  <TituloAgua foto={titulos.reserva} texto="Planes y reserva" id="titulo-reserva" alto="max(420px, min(70svh, 108vw))" />
+  <TituloAgua foto={titulos.reserva} texto={contenido.titulo} id="titulo-reserva" alto="max(420px, min(70svh, 108vw))" />
 
   <div class="marco seccion__cuerpo">
     <!-- planes y precios -->
     <div class="planes">
-      <p class="planes__nota" data-revelar="sube">
-        Precios por pareja, por noche. La noche se cobra según el día en que empieza: de lunes a jueves es tarifa de
-        semana; viernes, sábado y domingo, de fin de semana.
-      </p>
+      <p class="planes__nota" data-revelar="sube">{contenido.notaPrecios}</p>
       <table class="planes__tabla">
         <caption class="visually-hidden">Precios por pareja, por noche, en pesos colombianos</caption>
         <thead>
@@ -72,7 +72,7 @@ const ocasiones = ['aniversario', 'cumpleaños', 'pedida', 'solo porque sí'];
       <noscript>
         <p class="pasos__sinjs">
           Para elegir fechas en el calendario hace falta JavaScript. También puedes escribirnos directo a
-          <a href="https://wa.me/573117197851">WhatsApp</a>.
+          <a href={linkWhatsapp(general.whatsapp)}>WhatsApp</a>.
         </p>
       </noscript>
 
@@ -126,7 +126,7 @@ const ocasiones = ['aniversario', 'cumpleaños', 'pedida', 'solo porque sí'];
           Enviar solicitud por WhatsApp
         </a>
         <p class="falta" id="falta" data-falta>Elige la fecha de llegada.</p>
-        <p class="privacidad">La web no cobra ni guarda datos: la reserva se confirma por WhatsApp, como hoy.</p>
+        {contenido.privacidad && <p class="privacidad">{contenido.privacidad}</p>}
       </div>
     </div>
   </div>

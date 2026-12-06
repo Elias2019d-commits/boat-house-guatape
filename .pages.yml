@@ -1,18 +1,220 @@
-# Panel de edición para la clienta (Pages CMS: https://app.pagescms.org).
-# Edita solo la galería: subir fotos, ordenarlas, elegir su momento y describirlas.
-# Se trabaja en la rama `edicion`; lo publica Elias al pasarla a `main`.
+# Panel de edición de la clienta (Pages CMS: https://app.pagescms.org).
+# Todo se guarda en la rama `edicion` y se ve en /borrador/. Para que llegue a la página de
+# verdad, ella entra a "Publicar", marca la casilla y guarda (ver .github/workflows/borrador.yml).
+# El diseño, los colores y el orden de las secciones no se editan desde acá.
 
 media:
   input: src/assets/fotos
   output: src/assets/fotos
+  extensions: [jpg, jpeg, png, webp]
+
+components:
+  fondo:
+    label: Foto de fondo del título
+    type: object
+    fields:
+      - name: foto
+        label: Foto
+        description: Una foto horizontal donde se vea el agua.
+        type: image
+        required: true
+      - name: descripcion
+        label: Qué se ve en la foto
+        description: Una frase corta. La leen Google y las personas con lectores de pantalla.
+        type: string
+      - name: horizonte
+        label: Altura del agua en la foto
+        description: Dónde está la línea del agua, de 0 (arriba de todo) a 1 (abajo de todo). Por ejemplo 0.6. Mírala en el borrador y ajústala.
+        type: number
+        options: { min: 0, max: 1, step: 0.01 }
+      - name: foco
+        label: Qué parte no se recorta en el celular
+        description: De 0 (el lado izquierdo de la foto) a 1 (el derecho). 0.5 es el centro.
+        type: number
+        options: { min: 0, max: 1, step: 0.01 }
+  fotoConDescripcion:
+    label: Foto
+    type: object
+    fields:
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+      - name: descripcion
+        label: Qué se ve en la foto
+        description: Una frase corta. La leen Google y las personas con lectores de pantalla.
+        type: string
 
 content:
+  - name: publicar
+    label: "✅ Publicar los cambios"
+    type: file
+    path: src/data/publicar.json
+    format: json
+    fields:
+      - name: publicar
+        label: Sí, publicar
+        description: Marca la casilla y dale Guardar. En unos 3 minutos lo que ves en el borrador queda en la página de verdad. La casilla se desmarca sola cuando termina.
+        type: boolean
+      - name: nota
+        label: Qué cambiaste (opcional)
+        description: Solo para acordarte, por ejemplo "fotos nuevas de diciembre".
+        type: string
+
+  - name: general
+    label: Datos generales y contacto
+    type: file
+    path: src/data/contenido/general.json
+    format: json
+    fields:
+      - { name: nombre, label: Nombre, type: string, hidden: true }
+      - name: whatsapp
+        label: WhatsApp
+        description: Con el código del país, por ejemplo +57 311 719 7851. A este número llegan las reservas.
+        type: string
+        required: true
+      - name: instagram
+        label: Instagram
+        description: El usuario, por ejemplo @boat_house_guatape.
+        type: string
+      - name: tiktok
+        label: TikTok
+        description: El usuario, por ejemplo @boat.house.guatape.
+        type: string
+      - { name: seguidoresInstagram, label: Frase de Instagram (en Reseñas), type: string }
+      - { name: checkin, label: Hora de check-in, type: string }
+      - { name: checkout, label: Hora de check-out, type: string }
+      - { name: botonReservar, label: Texto del botón para reservar, type: string, required: true }
+      - { name: ubicacion, label: Ubicación (al pie de la página), type: string }
+      - { name: despedida, label: Frase de despedida (al final), type: string }
+      - name: tituloGoogle
+        label: Título en Google
+        description: Lo que aparece en azul en los resultados de Google y en la pestaña del navegador.
+        type: string
+      - name: descripcionGoogle
+        label: Descripción en Google
+        description: El texto que aparece debajo del título en Google. Ideal entre 120 y 160 letras.
+        type: text
+
+  - name: portada
+    label: 1. Portada
+    type: file
+    path: src/data/contenido/portada.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título grande
+        description: Cada renglón aparece por separado, uno debajo del otro.
+        type: string
+        list: { min: 1, max: 4 }
+      - { name: bajada, label: Texto debajo del título, type: text }
+      - name: fondo
+        component: fondo
+        label: Foto de fondo
+        description: Si cambias esta foto, el efecto del agua se aplica a toda la parte de abajo de la línea del agua.
+
+  - name: casa
+    label: 2. La casa
+    type: file
+    path: src/data/contenido/casa.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: frase, label: Frase debajo del título, type: string }
+      - name: flyer
+        label: Imagen con todo lo que incluye
+        type: object
+        fields:
+          - { name: foto, label: Imagen, type: image, required: true }
+          - name: descripcion
+            label: Qué dice la imagen
+            description: Escribe lo mismo que dice la imagen (precios, horarios, lo que incluye). Lo leen Google y los lectores de pantalla.
+            type: text
+      - { name: nota, label: Texto debajo de la imagen, type: string }
+      - { name: subtitulo, label: Subtítulo, type: string }
+      - { name: texto, label: Texto, type: text }
+      - { name: fotoGrande, component: fotoConDescripcion, label: Foto grande }
+      - { name: fotoChica, component: fotoConDescripcion, label: Foto chica }
+
+  - name: incluye
+    label: 3. Qué incluye
+    type: file
+    path: src/data/contenido/incluye.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: fondo, component: fondo, label: Foto de fondo del título }
+      - { name: subtitulo, label: Subtítulo, type: string }
+      - name: items
+        label: Lo que incluye
+        description: Arrastra para cambiar el orden. Cada uno muestra su foto cuando se pasa por encima.
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: icono
+            label: Ícono
+            type: select
+            required: true
+            options:
+              values:
+                - { value: lancha, label: Lancha }
+                - { value: jacuzzi, label: Jacuzzi }
+                - { value: kayak, label: Kayak }
+                - { value: paddle, label: Paddle board }
+                - { value: malla, label: Malla }
+                - { value: bbq, label: BBQ }
+                - { value: cocina, label: Cocina }
+                - { value: wifi, label: Wifi }
+                - { value: parlante, label: Parlante }
+                - { value: cama, label: Cama }
+                - { value: minibar, label: Mini-bar }
+                - { value: reloj, label: Reloj }
+          - { name: texto, label: Texto, type: string, required: true }
+          - { name: foto, label: Foto, type: image, required: true }
+          - { name: descripcion, label: Qué se ve en la foto, type: string }
+          - name: encuadre
+            label: Encuadre
+            description: Lo ajusta Elias.
+            type: string
+            hidden: true
+      - name: adicional
+        label: Texto de lo que se cobra aparte
+        description: Si lo dejas vacío, no se muestra.
+        type: string
+
+  - name: agua
+    label: 4. En el agua
+    type: file
+    path: src/data/contenido/agua.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: fondo, component: fondo, label: Foto de fondo del título }
+      - { name: subtitulo, label: Subtítulo, type: string }
+      - { name: texto, label: Texto, type: text }
+      - { name: foto, component: fotoConDescripcion, label: Foto }
+      - name: jetski
+        label: Jet ski
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - name: aliado
+            label: Instagram del aliado
+            description: Aparece como link al final del texto. Si lo dejas vacío, no se muestra.
+            type: string
+          - { name: enlace, label: Texto del link al Extreme Plan, type: string }
+          - { name: foto, label: Foto, type: image, required: true }
+          - { name: descripcion, label: Qué se ve en la foto, type: string }
+
   - name: galeria
-    label: Galería
+    label: 5. Galería
     type: file
     path: src/data/galeria.json
     format: json
     fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: fondo, component: fondo, label: Foto de fondo del título }
       - name: fotos
         label: Fotos de la galería
         description: Arrastra para cambiar el orden. La primera es la que se ve primero en la página.
@@ -31,14 +233,10 @@ content:
             required: true
             options:
               values:
-                - value: dia
-                  label: Día
-                - value: atardecer
-                  label: Atardecer
-                - value: noche
-                  label: Noche
-                - value: interior
-                  label: Interior
+                - { value: dia, label: Día }
+                - { value: atardecer, label: Atardecer }
+                - { value: noche, label: Noche }
+                - { value: interior, label: Interior }
           - name: descripcion
             label: Qué se ve en la foto
             description: Una frase corta, por ejemplo "El jacuzzi encendido al atardecer". La leen Google y las personas con lectores de pantalla.
@@ -49,3 +247,99 @@ content:
             description: Lo carga Elias (los videos se comprimen antes de subirlos).
             type: string
             hidden: true
+
+  - name: resenas
+    label: 6. Reseñas
+    type: file
+    path: src/data/resenas.json
+    format: json
+    list: true
+    fields:
+      - { name: texto, label: Lo que dijo, type: text, required: true }
+      - { name: autor, label: Quién lo dijo, description: 'Por ejemplo @usuario o "Laura, Medellín".', type: string }
+      - { name: fuente, label: Dónde lo dijo, description: Por ejemplo Instagram o Google., type: string }
+
+  - name: reserva
+    label: 7. Planes y reserva (textos)
+    type: file
+    path: src/data/contenido/reserva.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: fondo, component: fondo, label: Foto de fondo del título }
+      - { name: notaPrecios, label: Texto debajo de los precios, type: text }
+      - name: ocasiones
+        label: Ocasiones para elegir
+        description: Las opciones de "¿Qué celebran?" en el formulario de reserva.
+        type: string
+        list: true
+      - { name: privacidad, label: Texto final del formulario, type: string }
+
+  - name: precios
+    label: 8. Planes y precios
+    type: file
+    path: src/data/precios.json
+    format: json
+    fields:
+      - { name: moneda, type: string, hidden: true }
+      - { name: nota, type: string, hidden: true }
+      - { name: festivoComoFinde, type: boolean, hidden: true }
+      - { name: festivoComoFindeTODO, type: string, hidden: true }
+      - name: planes
+        label: Planes
+        description: No borres ni agregues planes desde acá (pídeselo a Elias); sí puedes cambiar todo lo de cada uno.
+        type: object
+        list: { min: 3, max: 3 }
+        fields:
+          - { name: id, type: string, hidden: true }
+          - { name: todo, type: string, hidden: true }
+          - { name: nombre, label: Nombre, type: string, required: true }
+          - { name: resumen, label: Resumen, type: text }
+          - { name: detalle, label: Detalle (opcional), type: string }
+          - name: semana
+            label: Precio de lunes a jueves
+            description: En pesos, solo números (por ejemplo 550000). Si lo dejas vacío, dice "precio a consultar".
+            type: number
+          - name: finde
+            label: Precio de viernes a domingo
+            description: En pesos, solo números (por ejemplo 700000).
+            type: number
+          - { name: foto, label: Foto, type: image, required: true }
+          - { name: descripcionFoto, label: Qué se ve en la foto, type: string }
+      - { name: fechasEspeciales, type: object, list: true, hidden: true, fields: [{ name: nombre, type: string }] }
+
+  - name: preguntas
+    label: 9. Preguntas frecuentes
+    type: file
+    path: src/data/contenido/preguntas.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - name: preguntas
+        label: Preguntas
+        description: Arrastra para cambiar el orden.
+        type: object
+        list: true
+        fields:
+          - { name: pregunta, label: Pregunta, type: string, required: true }
+          - { name: respuesta, label: Respuesta, type: text, required: true }
+
+  - name: contacto
+    label: 10. Cómo llegar y políticas
+    type: file
+    path: src/data/contenido/contacto.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: frase, label: Frase, type: text }
+      - { name: mapa, label: Texto donde va el mapa, type: string }
+      - { name: politicasTitulo, label: Título de las políticas, type: string }
+      - name: politicas
+        label: Imagen de las políticas
+        type: object
+        fields:
+          - { name: foto, label: Imagen, type: image, required: true }
+          - name: descripcion
+            label: Qué dice la imagen
+            description: Escribe lo mismo que dice la imagen. Lo leen Google y los lectores de pantalla.
+            type: text

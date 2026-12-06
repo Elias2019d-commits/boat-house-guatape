@@ -1,7 +1,9 @@
 import { fechaLarga, partes, type ISO } from './fechas';
 import { pesos, type Cotizacion, type Plan } from './precios';
 
-export const WHATSAPP = '573117197851';
+// el número sale del panel (contenido/general.json)
+export { WHATSAPP } from './redes';
+import { WHATSAPP } from './redes';
 
 export interface Solicitud {
   llegada: ISO;

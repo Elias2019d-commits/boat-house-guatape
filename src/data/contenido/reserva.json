@@ -1,0 +1,17 @@
+{
+  "titulo": "Planes y reserva",
+  "fondo": {
+    "foto": "src/assets/fotos/casa-noche-luces.jpg",
+    "descripcion": "La casa flotante al anochecer, con las luces encendidas adentro y el bosque detrás.",
+    "horizonte": 0.625,
+    "foco": 0.5
+  },
+  "notaPrecios": "Precios por pareja, por noche. La noche se cobra según el día en que empieza: de lunes a jueves es tarifa de semana; viernes, sábado y domingo, de fin de semana.",
+  "ocasiones": [
+    "aniversario",
+    "cumpleaños",
+    "pedida",
+    "solo porque sí"
+  ],
+  "privacidad": "La web no cobra ni guarda datos: la reserva se confirma por WhatsApp, como hoy."
+}

@@ -2,18 +2,19 @@
 import { Picture } from 'astro:assets';
 import TituloAgua from '../TituloAgua.astro';
 import { titulos, agua } from '../../data/fotos';
+import contenido from '../../data/contenido/agua.json';
+import { linkInstagram } from '../../lib/redes';
+
+const j = contenido.jetski;
 ---
 
 <section id="en-el-agua" class="seccion" aria-labelledby="titulo-agua" data-momento="dia">
-  <TituloAgua foto={titulos.agua} texto="En el agua" id="titulo-agua" />
+  <TituloAgua foto={titulos.agua} texto={contenido.titulo} id="titulo-agua" />
 
   <div class="marco seccion__cuerpo enagua">
     <div class="enagua__texto" data-revelar="grupo">
-      <p class="sub" data-emerge>Kayak y paddle board incluidos, a la hora que quieras.</p>
-      <p class="texto">
-        Salen desde la cubierta. Temprano, cuando el embalse está quieto, o al final de la tarde, con el sol bajando
-        detrás de las montañas.
-      </p>
+      <p class="sub" data-emerge>{contenido.subtitulo}</p>
+      <p class="texto">{contenido.texto}</p>
     </div>
 
     <figure class="enagua__kayak" data-revelar="foto">
@@ -38,12 +39,20 @@ import { titulos, agua } from '../../data/fotos';
         class="jetski__foto"
       />
       <div class="jetski__texto">
-        <h3 id="titulo-jetski" class="sub">Jet ski, aparte</h3>
+        <h3 id="titulo-jetski" class="sub">{j.titulo}</h3>
         <p>
-          Una hora de jet ski con sonido viene en el Extreme Plan. Las lanchas y los jet ski son de
-          <a href="https://www.instagram.com/nauticaguatape/" rel="noopener" target="_blank">@nauticaguatape</a>.
+          {j.texto}
+          {j.aliado && (
+            <>
+              {' '}
+              <a href={linkInstagram(j.aliado)} rel="noopener" target="_blank">
+                {j.aliado}
+              </a>
+              .
+            </>
+          )}
         </p>
-        <a href="#plan-extreme" class="jetski__link">Ver el Extreme Plan</a>
+        {j.enlace && <a href="#plan-extreme" class="jetski__link">{j.enlace}</a>}
       </div>
     </article>
   </div>

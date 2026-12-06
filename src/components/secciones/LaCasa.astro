@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import { casa, flyer } from '../../data/fotos';
 import precios from '../../data/precios.json';
 import { pesos } from '../../lib/precios';
+import contenido from '../../data/contenido/casa.json';
+import general from '../../data/contenido/general.json';
 
 const base = precios.planes[0];
 ---
@@ -12,9 +14,9 @@ const base = precios.planes[0];
   <div class="flyer" data-tono="oscuro">
     <!-- en computadora: columna editorial al lado de la pieza; en el celular solo queda el título (oculto) -->
     <div class="flyer__lado">
-      <h2 id="titulo-casa" class="titulo flyer__titulo">La casa</h2>
+      <h2 id="titulo-casa" class="titulo flyer__titulo">{contenido.titulo}</h2>
       <div class="flyer__extra" data-revelar="grupo">
-        <p class="frase">Todo lo que incluye tu noche, en una sola mirada.</p>
+        <p class="frase">{contenido.frase}</p>
         <dl class="flyer__precios">
           <div>
             <dt>Lunes a jueves</dt>
@@ -25,8 +27,8 @@ const base = precios.planes[0];
             <dd data-contar={base.finde}>{pesos(base.finde as number)}</dd>
           </div>
         </dl>
-        <p class="flyer__nota">Por pareja, por noche. Check-in a las 3:00 p. m. y check-out a las 12:00 m.</p>
-        <a href="#reserva" class="boton boton--ocaso" data-iman>Ver fechas disponibles</a>
+        <p class="flyer__nota">{contenido.nota}</p>
+        <a href="#reserva" class="boton boton--ocaso" data-iman>{general.botonReservar}</a>
       </div>
     </div>
     <!-- luz ambiente: la misma pieza, agrandada y desenfocada detrás -->
@@ -52,11 +54,8 @@ const base = precios.planes[0];
 
   <div class="marco seccion__cuerpo casa">
     <div class="casa__texto" data-revelar="grupo">
-      <p class="sub" data-emerge>Dos niveles sobre el agua, solo para ustedes dos.</p>
-      <p class="texto">
-        Ventanales de piso a techo, un jacuzzi privado en la cubierta y una terraza arriba con vista abierta al embalse
-        y a la Piedra del Peñol. Adentro, cama queen y una cocina dotada.
-      </p>
+      <p class="sub" data-emerge>{contenido.subtitulo}</p>
+      <p class="texto">{contenido.texto}</p>
     </div>
 
     <figure class="casa__foto casa__foto--grande" data-revelar="foto">

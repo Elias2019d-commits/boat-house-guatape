@@ -1,4 +1,11 @@
 {
+  "titulo": "Galería",
+  "fondo": {
+    "foto": "src/assets/fotos/jacuzzi-espuma-panoramica.jpg",
+    "descripcion": "El jacuzzi lleno de espuma en la cubierta, frente al embalse al atardecer.",
+    "horizonte": 0.437,
+    "foco": 0.68
+  },
   "fotos": [
     {
       "foto": "src/assets/fotos/casa-canoa.jpg",

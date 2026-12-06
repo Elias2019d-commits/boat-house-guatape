@@ -9,7 +9,9 @@
       "nombre": "La noche en Boat House",
       "resumen": "Todo lo que incluye la casa: lancha, jacuzzi, kayak, paddle board y cocina dotada.",
       "semana": 550000,
-      "finde": 700000
+      "finde": 700000,
+      "foto": "src/assets/fotos/casa-canoa.jpg",
+      "descripcionFoto": "La casa flotante de día con su canoa amarrada."
     },
     {
       "id": "extreme",
@@ -17,7 +19,9 @@
       "resumen": "Tu noche en la casa más una hora de jet ski con sonido.",
       "detalle": "Jet ski con motor 1630, de @nauticaguatape.",
       "semana": 860000,
-      "finde": 1010000
+      "finde": 1010000,
+      "foto": "src/assets/fotos/jetski-paddle-penol.jpg",
+      "descripcionFoto": "Jet ski listo junto a la casa."
     },
     {
       "id": "sorpresa",
@@ -25,7 +29,9 @@
       "resumen": "Globos, flores y pétalos para celebrar de a dos.",
       "semana": null,
       "finde": null,
-      "todo": "TODO(clienta): precio del plan Sorpresa."
+      "todo": "TODO(clienta): precio del plan Sorpresa.",
+      "foto": "src/assets/fotos/sorpresa-globos.jpg",
+      "descripcionFoto": "Cama decorada con globos rojos en forma de corazón."
     }
   ],
   "fechasEspeciales": []

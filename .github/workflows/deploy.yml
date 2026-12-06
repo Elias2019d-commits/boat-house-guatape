@@ -52,12 +52,17 @@ jobs:
         with:
           ref: edicion
           path: borrador
+          fetch-depth: 0
       - name: Armar el borrador
         if: steps.edicion.outputs.existe == 'si'
         working-directory: borrador
         env:
           PUBLIC_BORRADOR: '1'
         run: |
+          # lo que editó la clienta, sobre lo último de main (código y fechas ocupadas)
+          git config user.name "Panel Boat House"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit origin/main || git merge --abort
           npm ci
           npm run build
           rm -rf ../principal/dist/borrador

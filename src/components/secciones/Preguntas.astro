@@ -1,29 +1,15 @@
 ---
 import Icono from '../Icono.astro';
+import contenido from '../../data/contenido/preguntas.json';
 
-const preguntas = [
-  {
-    p: '¿Cómo se llega?',
-    r: 'El traslado en lancha está incluido. Te pasamos el punto de encuentro por WhatsApp cuando confirmes tu reserva.',
-  },
-  {
-    p: '¿Qué actividades incluye?',
-    r: 'Kayak, paddle board y la malla catamarán, a la hora que quieras, además del jacuzzi privado. El jet ski va aparte, en el Extreme Plan.',
-  },
-  { p: '¿Tiene wifi?', r: 'Sí. La casa tiene wifi y TV.' },
-  { p: '¿Hay dónde poner música?', r: 'Sí, hay un parlante JBL. Conectas tu celular y listo.' },
-  {
-    p: '¿Tenemos que llevar bebidas?',
-    r: 'No hace falta. Hay mini-bar con bebidas y mecato, con costo adicional. Si quieres, también puedes llevar lo tuyo.',
-  },
-  { p: 'Horarios', r: 'El check-in es a las 3:00 p. m. y el check-out a las 12:00 m.' },
-];
-// TODO(clienta): persona adicional y política de cancelación (sumar como preguntas cuando estén definidas).
+const preguntas = contenido.preguntas
+  .filter((q) => q.pregunta?.trim() && q.respuesta?.trim())
+  .map((q) => ({ p: q.pregunta, r: q.respuesta }));
 ---
 
 <section id="preguntas" class="seccion preguntas" aria-labelledby="titulo-preguntas" data-momento="noche" data-tono="oscuro">
   <div class="marco preguntas__marco">
-    <h2 id="titulo-preguntas" class="titulo" data-revelar="sube" data-emerge>Preguntas</h2>
+    <h2 id="titulo-preguntas" class="titulo" data-revelar="sube" data-emerge>{contenido.titulo}</h2>
     <div class="acordeon" data-acordeon data-revelar="grupo">
       {
         preguntas.map((q, i) => (

@@ -3,21 +3,16 @@ import Logo from '../Logo.astro';
 import Despedida from '../Despedida.astro';
 import { Picture } from 'astro:assets';
 import { politicas } from '../../data/fotos';
-
-const redes = [
-  { href: 'https://wa.me/573117197851', nombre: 'WhatsApp', valor: '+57 311 719 7851' },
-  { href: 'https://www.instagram.com/boat_house_guatape/', nombre: 'Instagram', valor: '@boat_house_guatape' },
-  { href: 'https://www.tiktok.com/@boat.house.guatape', nombre: 'TikTok', valor: '@boat.house.guatape' },
-];
+import contenido from '../../data/contenido/contacto.json';
+import general from '../../data/contenido/general.json';
+import { redes } from '../../lib/redes';
 ---
 
 <section id="como-llegar" class="seccion contacto" aria-labelledby="titulo-llegar" data-momento="noche" data-tono="oscuro">
   <div class="marco contacto__marco">
     <div class="contacto__texto" data-revelar="grupo">
-      <h2 id="titulo-llegar" class="titulo" data-emerge>Cómo llegar</h2>
-      <p class="frase">
-        Salimos en lancha desde el muelle, en el embalse de Guatapé. Te pasamos el punto exacto por WhatsApp.
-      </p>
+      <h2 id="titulo-llegar" class="titulo" data-emerge>{contenido.titulo}</h2>
+      <p class="frase">{contenido.frase}</p>
       <ul role="list" class="redes">
         {
           redes.map((r) => (
@@ -39,14 +34,14 @@ const redes = [
         <path d="M0 150c60-18 120-24 180-12s130 30 220 6" />
         <path d="M0 186c70-14 140-16 210-4s120 22 190 4" />
       </svg>
-      <p>La ubicación del muelle te la enviamos por WhatsApp.</p>
+      <p>{contenido.mapa}</p>
     </div>
   </div>
 
   <!-- políticas de reserva: la pieza de la clienta, entera -->
   <div class="politicas" aria-labelledby="titulo-politicas">
     <div class="marco politicas__marco">
-      <h2 id="titulo-politicas" class="titulo politicas__titulo" data-revelar="sube" data-emerge>Políticas de reserva</h2>
+      <h2 id="titulo-politicas" class="titulo politicas__titulo" data-revelar="sube" data-emerge>{contenido.politicasTitulo}</h2>
       <figure class="politicas__foto" data-revelar="flyer">
         <Picture
           src={politicas.src}
@@ -64,7 +59,7 @@ const redes = [
 
   <footer class="marco pie">
     <Logo ancho={110} />
-    <p>Embalse de Guatapé, Antioquia, Colombia.</p>
+    <p>{general.ubicacion}</p>
   </footer>
 </section>
 

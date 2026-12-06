@@ -6,6 +6,8 @@ import Intro from '../components/Intro.astro';
 import { getImage } from 'astro:assets';
 import portada from '../assets/fotos/portada-casa-atardecer.jpg';
 import precios from '../data/precios.json';
+import { linkInstagram, linkTiktok } from '../lib/redes';
+import general from '../data/contenido/general.json';
 
 interface Props {
   title: string;
@@ -59,7 +61,7 @@ const ld = {
     price: p.semana,
     description: `Por pareja, por noche. Semana $${(p.semana as number).toLocaleString('es-CO')}, fin de semana $${(p.finde as number).toLocaleString('es-CO')}.`,
   })),
-  sameAs: ['https://www.instagram.com/boat_house_guatape/', 'https://www.tiktok.com/@boat.house.guatape'],
+  sameAs: [linkInstagram(general.instagram), linkTiktok(general.tiktok)],
 };
 
 const fuentes = `

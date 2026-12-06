@@ -3,6 +3,7 @@ import { Picture, getImage } from 'astro:assets';
 import TituloAgua from '../TituloAgua.astro';
 import Icono from '../Icono.astro';
 import { titulos, galeria } from '../../data/fotos';
+import datosGaleria from '../../data/galeria.json';
 
 const filtros = [
   { id: 'todas', texto: 'Todas' },
@@ -50,7 +51,7 @@ const fotos = await Promise.all(
   data-momento="atardecer"
   data-tono="oscuro"
 >
-  <TituloAgua foto={titulos.galeria} texto="Galería" id="titulo-galeria" alto="80svh" />
+  <TituloAgua foto={titulos.galeria} texto={datosGaleria.titulo} id="titulo-galeria" alto="80svh" />
 
   <div class="seccion__cuerpo galeria__cuerpo" data-galeria>
     <div class="pista" data-pista>
