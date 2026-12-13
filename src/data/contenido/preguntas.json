@@ -24,6 +24,10 @@
     {
       "pregunta": "Horarios",
       "respuesta": "Check-in: entre las 3:00 p. m. y las 5:30 p. m. Este es el horario permitido de llegada, ya que el ingreso a la casa se realiza únicamente en lancha.\n\nCheck-out: hasta las 12:00 del mediodía.\n\nNo contamos con servicio de late check-out, por lo que es importante respetar el horario de salida."
+    },
+    {
+      "pregunta": "¿Se permite el ingreso de menores de edad o mascotas?",
+      "respuesta": "No. Boat House es un espacio exclusivo para adultos. Por esta razón, no se permite el ingreso de menores de edad ni de mascotas."
     }
   ]
 }
