@@ -7,12 +7,11 @@
     "foco": 0.42
   },
   "subtitulo": "Por pareja, por noche.",
-  "adicional": "Con costo adicional: mini-bar con bebidas y mecato.",
   "items": [
     {
       "icono": "lancha",
       "texto": "Traslado en lancha",
-      "foto": "src/assets/fotos/lancha.jpg",
+      "foto": "src/assets/fotos/IMG_2248.jpeg",
       "descripcion": "La lancha del traslado amarrada al muelle, con la Piedra del Peñol al fondo.",
       "encuadre": "50% 60%"
     },
@@ -26,28 +25,28 @@
     {
       "icono": "kayak",
       "texto": "Kayak",
-      "foto": "src/assets/fotos/casa-canoa.jpg",
+      "foto": "src/assets/fotos/IMG_0558.jpeg",
       "descripcion": "El kayak blanco amarrado al deck de la casa.",
       "encuadre": "62% 70%"
     },
     {
       "icono": "paddle",
       "texto": "Paddle board",
-      "foto": "src/assets/fotos/agua-paddle.jpg",
+      "foto": "src/assets/fotos/IMG_5006.jpeg",
       "descripcion": "Una huésped sobre el paddle board en el embalse.",
       "encuadre": "50% 62%"
     },
     {
       "icono": "malla",
       "texto": "Malla catamarán",
-      "foto": "src/assets/fotos/living-jacuzzi.jpg",
+      "foto": "src/assets/fotos/IMG_0603.jpeg",
       "descripcion": "La malla catamarán tendida sobre el agua junto a la cubierta.",
       "encuadre": "20% 62%"
     },
     {
       "icono": "bbq",
       "texto": "Zona BBQ y parlante JBL",
-      "foto": "src/assets/fotos/zona-bbq.jpg",
+      "foto": "src/assets/fotos/IMG_6688.jpeg",
       "descripcion": "La zona BBQ en la terraza, con la parrilla, una mesa y vista al embalse.",
       "encuadre": "60% 60%"
     },
@@ -72,5 +71,6 @@
       "descripcion": "La cama queen frente a los ventanales y el Peñol.",
       "encuadre": "50% 62%"
     }
-  ]
+  ],
+  "adicional": "Con costo adicional: mini-bar con bebidas y mecato."
 }
