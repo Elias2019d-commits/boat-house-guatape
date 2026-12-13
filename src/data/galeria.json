@@ -1,5 +1,5 @@
 {
-  "titulo": "Galería",
+  "titulo": "Descubre Boat House",
   "fondo": {
     "foto": "src/assets/fotos/jacuzzi-espuma-panoramica.jpg",
     "descripcion": "El jacuzzi lleno de espuma en la cubierta, frente al embalse al atardecer.",
@@ -14,9 +14,9 @@
     },
     {
       "foto": "src/assets/fotos/video-atardecer.jpg",
-      "video": "atardecer.mp4",
       "momento": "atardecer",
-      "descripcion": "Video: la casa flotante amarrada a la orilla mientras el cielo se pone naranja sobre el embalse."
+      "descripcion": "Video: la casa flotante amarrada a la orilla mientras el cielo se pone naranja sobre el embalse.",
+      "video": "atardecer.mp4"
     },
     {
       "foto": "src/assets/fotos/jacuzzi-noche-ig.jpg",
@@ -74,20 +74,20 @@
       "descripcion": "La casa flotante iluminada de noche bajo un cielo con estrellas, con las luces del pueblo reflejadas en el agua."
     },
     {
-      "foto": "src/assets/fotos/lancha.jpg",
-      "momento": "dia",
-      "descripcion": "La lancha del traslado en el muelle, con la Piedra del Peñol al fondo."
+      "foto": "src/assets/fotos/IMG_6669.jpeg",
+      "momento": "atardecer",
+      "descripcion": "El atardecer desde boat house "
     },
     {
       "foto": "src/assets/fotos/video-noche.jpg",
-      "video": "noche.mp4",
       "momento": "noche",
-      "descripcion": "Video: la casa iluminada de noche vista desde el agua, con una pareja bailando adentro."
+      "descripcion": "Video: la casa iluminada de noche vista desde el agua, con una pareja bailando adentro.",
+      "video": "noche.mp4"
     },
     {
-      "foto": "src/assets/fotos/chaleco-paddle.jpg",
-      "momento": "dia",
-      "descripcion": "Un chaleco salvavidas con el logo de Boat House frente al paddle board, con el jet ski en el agua."
+      "foto": "src/assets/fotos/IMG_0559.jpeg",
+      "momento": "atardecer",
+      "descripcion": "Una huésped en nuestro segundo piso, viendo el atardecer "
     },
     {
       "foto": "src/assets/fotos/bano.jpg",
