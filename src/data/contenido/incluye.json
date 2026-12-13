@@ -12,7 +12,7 @@
       "icono": "lancha",
       "texto": "Traslado en lancha",
       "foto": "src/assets/fotos/IMG_2248.jpeg",
-      "descripcion": "La lancha del traslado amarrada al muelle, con la Piedra del Peñol al fondo.",
+      "descripcion": "La lancha del traslado amarrada al muelle ",
       "encuadre": "50% 60%"
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "icono": "bbq",
-      "texto": "Zona BBQ y parlante JBL",
+      "texto": "Zona BBQ ",
       "foto": "src/assets/fotos/IMG_6688.jpeg",
       "descripcion": "La zona BBQ en la terraza, con la parrilla, una mesa y vista al embalse.",
       "encuadre": "60% 60%"
@@ -66,7 +66,7 @@
     },
     {
       "icono": "cama",
-      "texto": "Cama queen",
+      "texto": "Cama Queen",
       "foto": "src/assets/fotos/cama-penol.jpg",
       "descripcion": "La cama queen frente a los ventanales y el Peñol.",
       "encuadre": "50% 62%"
