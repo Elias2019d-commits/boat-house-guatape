@@ -8,7 +8,7 @@
   "fondo": {
     "foto": "src/assets/fotos/video-atardecer.jpg",
     "descripcion": "La casa flotante de dos niveles sobre el agua quieta al atardecer, con la palma y el parasol en la terraza.",
-    "horizonte": 0.475,
+    "horizonte": 0.675,
     "foco": 0.58
   }
 }
