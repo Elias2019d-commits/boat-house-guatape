@@ -3,6 +3,9 @@ name: Sincronizar ocupación (iCal)
 # Cada 3 horas lee el calendario de reservas (secret ICAL_URL), actualiza
 # src/data/ocupado.json y, si cambió, publica el sitio de nuevo.
 # Sin el secret ICAL_URL no hace nada.
+# La rama por defecto del repo es `edicion` (para que el panel abra ahí), así que este
+# workflow corre desde ella: trabaja sobre main y lanza la publicación en main, que es la
+# única rama desde la que el entorno github-pages deja publicar.
 
 on:
   schedule:
@@ -11,16 +14,15 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    outputs:
-      cambio: ${{ steps.cambios.outputs.cambio }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,19 +30,14 @@ jobs:
         env:
           ICAL_URL: ${{ secrets.ICAL_URL }}
         run: node scripts/ical-a-ocupado.mjs
-      - id: cambios
+      - name: Guardar y publicar si cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- src/data/ocupado.json; then
-            echo "cambio=no" >> "$GITHUB_OUTPUT"
-          else
+          if ! git diff --quiet -- src/data/ocupado.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -am "Actualizar ocupación desde el calendario"
-            git push
-            echo "cambio=si" >> "$GITHUB_OUTPUT"
+            git push origin HEAD:main
+            gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main
           fi
-
-  publicar:
-    needs: sync
-    if: needs.sync.outputs.cambio == 'si'
-    uses: ./.github/workflows/deploy.yml

@@ -39,7 +39,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - uses: actions/cache/restore@v4
+      # corre en `edicion`, que no ve la caché de main: guarda la suya
+      - uses: actions/cache@v4
         if: steps.pedido.outputs.publicar == 'si'
         with:
           path: .cache-astro
