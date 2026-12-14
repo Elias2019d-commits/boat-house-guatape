@@ -1,8 +1,8 @@
 {
-  "titulo": "Qué incluye",
+  "titulo": "Cada detalle, una experiencia.",
   "fondo": {
-    "foto": "src/assets/fotos/living-penol.jpg",
-    "descripcion": "La sala con el sofá y los ventanales abiertos al jacuzzi, la malla y el embalse, con la Piedra del Peñol al fondo.",
+    "foto": "src/assets/fotos/IMG_0599-1.png",
+    "descripcion": "Nuestra huésped con el chaleco de boat house ",
     "horizonte": 0.467,
     "foco": 0.42
   },
