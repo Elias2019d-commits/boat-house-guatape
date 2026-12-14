@@ -2,28 +2,36 @@
   "titulo": "Preguntas",
   "preguntas": [
     {
+      "pregunta": "¿Cómo puedo realizar mi reserva?",
+      "respuesta": "Para confirmar tu estadía, solicitamos un anticipo del 50% del valor total.\n\nPuedes realizar el pago mediante transferencia Bancolombia o tarjeta de crédito a través de Wompi (con un incremento del 5%).\n\nUna vez recibido el pago, tu reserva quedará confirmada."
+    },
+    {
       "pregunta": "¿Cómo se llega?",
       "respuesta": "El traslado en lancha desde el muelle de Náutica Guatapé está incluido en tu reserva. Nuestro punto de encuentro es en el malecón principal de Guatapé, en el muelle de Náutica.\nNo contamos con servicio de parqueadero, por lo que normalmente nuestros huéspedes utilizan el parqueadero municipal y desde allí se dirigen al muelle."
+    },
+    {
+      "pregunta": "Horarios",
+      "respuesta": "Check-in: entre las 3:00 p. m. y las 5:30 p. m. Este es el horario permitido de llegada, ya que el ingreso a la casa se realiza únicamente en lancha.\n\nCheck-out: hasta las 12:00 del mediodía.\n\nNo contamos con servicio de late check-out, por lo que es importante respetar el horario de salida."
     },
     {
       "pregunta": "¿Qué actividades incluye?",
       "respuesta": "Durante tu estadía puedes disfrutar de kayak y paddle board, que están disponibles en la casa bote. También puedes disfrutar de nuestra malla catamarán y jacuzzi privado.\n\nPara utilizar el kayak y el paddle board es obligatorio el uso de chaleco salvavidas, los cuales encontrarás disponibles en la casa.\nEl jet ski  no está incluido en la estadía básica. Está disponible en nuestro Extreme Plan."
     },
     {
-      "pregunta": "¿Tiene wifi?",
-      "respuesta": "¡Sí! Contamos con conexión wifi y televisión con Netflix para que disfrutes de una estadía cómoda y entretenida."
+      "pregunta": "¿Cuáles son las políticas de cancelación y cambios de fecha?",
+      "respuesta": "Los anticipos no son reembolsables. Las cancelaciones que cumplan con la anticipación establecida podrán dejar el valor abonado como saldo a favor, sujeto a disponibilidad de nuevas fechas.\n\nLos cambios de fecha deben solicitarse con mínimo 5 días de anticipación y están sujetos a disponibilidad."
     },
     {
       "pregunta": "¿Hay dónde poner música?",
       "respuesta": "¡Claro! Tenemos un parlante JBL con conexión Bluetooth para que conectes tu celular y disfrutes de tu música favorita."
     },
     {
-      "pregunta": "¿Tenemos que llevar bebidas?",
-      "respuesta": "Contamos con minibar con bebidas y mecato disponibles con costo adicional.\nTambién puedes ingresar tus propios alimentos y bebidas. La casa tiene cocina equipada y asador a gas para que prepares lo que quieras.\nY si prefieres descansar y no cocinar, contamos con servicio a domicilio hasta las 6:00 p. m."
+      "pregunta": "¿Tiene wifi?",
+      "respuesta": "¡Sí! Contamos con conexión wifi y televisión con Netflix para que disfrutes de una estadía cómoda y entretenida."
     },
     {
-      "pregunta": "Horarios",
-      "respuesta": "Check-in: entre las 3:00 p. m. y las 5:30 p. m. Este es el horario permitido de llegada, ya que el ingreso a la casa se realiza únicamente en lancha.\n\nCheck-out: hasta las 12:00 del mediodía.\n\nNo contamos con servicio de late check-out, por lo que es importante respetar el horario de salida."
+      "pregunta": "¿Tenemos que llevar bebidas?",
+      "respuesta": "Contamos con minibar de bebidas y mecato con costo adicional. También puedes traer tus propios alimentos. \nLa casa dispone de cocina equipada y asador a gas. Si prefieres descansar, puedes solicitar servicio a domicilio hasta las 6:00 p. m."
     },
     {
       "pregunta": "¿Se permite el ingreso de menores de edad o mascotas?",
