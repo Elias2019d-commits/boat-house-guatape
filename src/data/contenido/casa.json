@@ -27,7 +27,7 @@
       {
         "icono": "minibar",
         "titulo": "Minibar disponible",
-        "texto": "Con bebidas y mecato para disfrutar durante tu estadía."
+        "texto": "Encontrarás bebidas y snacks disponibles para consumir durante tu estadía. Estos productos tienen un costo adicional y se cobran al momento de realizar el check-out."
       },
       {
         "icono": "bolsa",
@@ -37,7 +37,7 @@
       {
         "icono": "cubiertos",
         "titulo": "Servicio a domicilio",
-        "texto": "Contamos con diferentes opciones gastronómicas para pedir directamente a la casa bote."
+        "texto": "Contamos con dos restaurantes aliados que ofrecen servicio a domicilio directamente hasta Boat House. Los pedidos se transportan en lancha hasta la casa bote."
       }
     ],
     "cierre": "¡Tú eliges cómo disfrutar la experiencia!"
