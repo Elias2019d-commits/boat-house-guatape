@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import datos from '../data/precios.json';
-import { cotizar, miles, pesos, type ConfigPrecios } from './precios';
+import datos from './precios.fixture.json';
+import reales from '../data/precios.json';
+import { cotizar, miles, normalizarPrecios, pesos, type ConfigPrecios } from './precios';
 
 const cfg = datos as ConfigPrecios;
 const noche = cfg.planes.find((p) => p.id === 'noche')!;
@@ -62,6 +63,24 @@ describe('reglas configurables', () => {
 
   it('plan sin precio deja el total por confirmar', () => {
     expect(total('2026-12-11', '2026-12-13', sorpresa)).toBeNull();
+  });
+});
+
+describe('datos que guarda el panel', () => {
+  it('tolera que falte fechasEspeciales', () => {
+    const { fechasEspeciales: _, ...sin } = datos;
+    expect(total('2026-12-11', '2026-12-13', noche, sin as unknown as ConfigPrecios)).toBe(1_400_000);
+    expect(normalizarPrecios(sin).fechasEspeciales).toEqual([]);
+  });
+
+  it('un precio vacío queda por confirmar', () => {
+    const c = normalizarPrecios({ planes: [{ id: 'x', semana: '', finde: null }] });
+    expect(c.planes[0]).toMatchObject({ semana: null, finde: null });
+  });
+
+  it('los precios publicados se pueden cotizar', () => {
+    const c = normalizarPrecios(reales);
+    for (const p of c.planes) expect(() => cotizar('2026-12-23', '2027-01-02', p, c)).not.toThrow();
   });
 });
 

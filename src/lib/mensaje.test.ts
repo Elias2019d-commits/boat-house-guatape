@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import datos from '../data/precios.json';
+import datos from './precios.fixture.json';
 import { cotizar, type ConfigPrecios } from './precios';
-import { armarMensaje, enlaceWhatsApp, rangoFechas } from './mensaje';
+import { armarMensaje, enlaceWhatsApp, rangoFechas, WHATSAPP } from './mensaje';
 
 const cfg = datos as ConfigPrecios;
 const plan = (id: string) => cfg.planes.find((p) => p.id === id)!;
@@ -46,6 +46,6 @@ describe('mensaje de WhatsApp', () => {
 
   it('codifica la URL', () => {
     const url = enlaceWhatsApp('Hola, ¿sí?\nPlan: $1.400.000');
-    expect(url).toBe('https://wa.me/573117197851?text=Hola%2C%20%C2%BFs%C3%AD%3F%0APlan%3A%20%241.400.000');
+    expect(url).toBe(`https://wa.me/${WHATSAPP}?text=Hola%2C%20%C2%BFs%C3%AD%3F%0APlan%3A%20%241.400.000`);
   });
 });

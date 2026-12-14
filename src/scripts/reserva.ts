@@ -14,11 +14,11 @@ import {
   sumarDias,
   type ISO,
 } from '../lib/fechas';
-import { cotizar, miles, pesos, precioNoche, type ConfigPrecios, type Plan } from '../lib/precios';
+import { cotizar, miles, pesos, precioNoche, normalizarPrecios, type Plan } from '../lib/precios';
 import { nocheDisponible, validarEstadia } from '../lib/estadia';
 import { armarMensaje, enlaceWhatsApp, rangoFechas } from '../lib/mensaje';
 
-const cfg = preciosJson as ConfigPrecios;
+const cfg = normalizarPrecios(preciosJson);
 const ocupadas = new Set<ISO>(ocupadoJson.noches);
 const MESES_ADELANTE = 12;
 

@@ -2,10 +2,12 @@
 import { Picture } from 'astro:assets';
 import Icono from '../Icono.astro';
 import { casa, flyer } from '../../data/fotos';
-import precios from '../../data/precios.json';
-import { pesos } from '../../lib/precios';
+import preciosJson from '../../data/precios.json';
+import { normalizarPrecios, pesos } from '../../lib/precios';
 import contenido from '../../data/contenido/casa.json';
 import general from '../../data/contenido/general.json';
+
+const precios = normalizarPrecios(preciosJson);
 
 const base = precios.planes[0];
 

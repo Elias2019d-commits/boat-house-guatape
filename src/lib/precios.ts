@@ -27,6 +27,20 @@ export interface ConfigPrecios {
 
 export type Tarifa = 'semana' | 'finde' | 'especial';
 
+/**
+ * precios.json lo guarda el panel: puede faltar `fechasEspeciales` y un precio vacío puede
+ * llegar como "", null o no estar. Acá se deja todo como lo espera el resto del código.
+ */
+export function normalizarPrecios(datos: object): ConfigPrecios {
+  const d = datos as Partial<ConfigPrecios>;
+  const precio = (n: unknown) => (typeof n === 'number' && n > 0 ? n : null);
+  return {
+    ...(d as ConfigPrecios),
+    planes: (d.planes ?? []).map((p) => ({ ...p, semana: precio(p.semana), finde: precio(p.finde) })),
+    fechasEspeciales: d.fechasEspeciales ?? [],
+  };
+}
+
 export interface Noche {
   fecha: ISO;
   tarifa: Tarifa;
@@ -47,8 +61,8 @@ export function tarifaBase(fecha: ISO, festivoComoFinde: boolean): 'semana' | 'f
 }
 
 export function precioNoche(fecha: ISO, plan: Plan, cfg: ConfigPrecios): Noche {
-  const esp = cfg.fechasEspeciales.find(
-    (e) => fecha >= e.desde && fecha <= e.hasta && e.precios[plan.id] != null,
+  const esp = (cfg.fechasEspeciales ?? []).find(
+    (e) => fecha >= e.desde && fecha <= e.hasta && e.precios?.[plan.id] != null,
   );
   if (esp) return { fecha, tarifa: 'especial', precio: esp.precios[plan.id], especial: esp.nombre };
   const tarifa = tarifaBase(fecha, cfg.festivoComoFinde);

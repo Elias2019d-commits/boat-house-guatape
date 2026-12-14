@@ -3,6 +3,12 @@
 # verdad, ella entra a "Publicar", activa el interruptor y guarda (ver .github/workflows/borrador.yml).
 # El diseño, los colores y el orden de las secciones no se editan desde acá.
 
+# Sin `merge`, el panel borra al guardar las listas vacías, los textos vacíos y los campos
+# que no están declarados acá (así se perdió `fechasEspeciales` y se rompió el armado).
+settings:
+  content:
+    merge: true
+
 media:
   input: src/assets/fotos
   output: src/assets/fotos
@@ -345,7 +351,20 @@ content:
             type: number
           - { name: foto, label: Foto, type: image, required: true }
           - { name: descripcionFoto, label: Qué se ve en la foto, type: string }
-      - { name: fechasEspeciales, type: object, list: true, hidden: true, fields: [{ name: nombre, type: string }] }
+      - name: fechasEspeciales
+        type: object
+        list: true
+        hidden: true
+        fields:
+          - { name: desde, type: string }
+          - { name: hasta, type: string }
+          - { name: nombre, type: string }
+          - name: precios
+            type: object
+            fields:
+              - { name: noche, type: number }
+              - { name: extreme, type: number }
+              - { name: sorpresa, type: number }
 
   - name: preguntas
     label: 9. Preguntas frecuentes

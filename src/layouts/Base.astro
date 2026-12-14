@@ -5,9 +5,12 @@ import '../styles/movimiento.css';
 import Intro from '../components/Intro.astro';
 import { getImage } from 'astro:assets';
 import portada from '../assets/fotos/portada-casa-atardecer.jpg';
-import precios from '../data/precios.json';
+import preciosJson from '../data/precios.json';
+import { normalizarPrecios } from '../lib/precios';
 import { linkInstagram, linkTiktok } from '../lib/redes';
 import general from '../data/contenido/general.json';
+
+const precios = normalizarPrecios(preciosJson);
 
 interface Props {
   title: string;
