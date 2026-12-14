@@ -6,7 +6,7 @@
     "horizonte": 0.625,
     "foco": 0.5
   },
-  "notaPrecios": "Precios por pareja, por noche. La noche se cobra según el día en que empieza: de lunes a jueves es tarifa de semana; viernes, sábado y domingo, de fin de semana.",
+  "notaPrecios": "Precios para 2 personas, por noche. La noche se cobra según el día en que empieza: de lunes a jueves es tarifa de semana; viernes, sábado y domingo, de fin de semana.",
   "ocasiones": [
     "aniversario",
     "cumpleaños",
