@@ -44,13 +44,6 @@
       "encuadre": "20% 62%"
     },
     {
-      "icono": "bbq",
-      "texto": "Zona BBQ ",
-      "foto": "src/assets/fotos/IMG_6688.jpeg",
-      "descripcion": "La zona BBQ en la terraza, con la parrilla, una mesa y vista al embalse.",
-      "encuadre": "60% 60%"
-    },
-    {
       "icono": "cocina",
       "texto": "Cocina dotada",
       "foto": "src/assets/fotos/cocina-cama.jpg",
@@ -58,19 +51,26 @@
       "encuadre": "62% 55%"
     },
     {
+      "icono": "bbq",
+      "texto": "Zona BBQ ",
+      "foto": "src/assets/fotos/IMG_6688.jpeg",
+      "descripcion": "La zona BBQ en la terraza, con la parrilla, una mesa y vista al embalse.",
+      "encuadre": "60% 60%"
+    },
+    {
       "icono": "wifi",
-      "texto": "Wifi y TV",
+      "texto": "WiFi Starlink y TV con Netflix",
       "foto": "src/assets/fotos/interior-noche.jpg",
       "descripcion": "La TV encendida de noche, vista desde la cama.",
       "encuadre": "72% 40%"
     },
     {
       "icono": "cama",
-      "texto": "Cama Queen",
+      "texto": "Espacio de descanso",
       "foto": "src/assets/fotos/cama-penol.jpg",
       "descripcion": "La cama queen frente a los ventanales y el Peñol.",
       "encuadre": "50% 62%"
     }
   ],
-  "adicional": "Con costo adicional: mini-bar con bebidas y mecato."
+  "adicional": "Para reservar tu experiencia en Boat House, consulta la disponibilidad de la fecha que deseas y realiza un abono del 50 % para confirmar tu estadía. ¡No esperes más para vivir una experiencia única sobre el agua!  Reserva ahora y comienza a planear tu escapada."
 }
