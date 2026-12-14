@@ -7,15 +7,17 @@
   },
   "nota": "Por pareja, por noche. Check-in a las 3:00 p. m. y check-out a las 12:00 m.",
   "experiencia": {
-    "titulo": "Una experiencia para dos",
-    "nota": "Por pareja, por noche.",
-    "incluyeTitulo": "Tu estadía incluye",
+    "titulo": "Todo está pensado para disfrutar.",
+    "nota": "Disfruta de todas las comodidades que hacen especial tu estadía.",
+    "incluyeTitulo": "Durante tu estadía encontrarás:",
     "incluye": [
       "Jacuzzi privado",
-      "Desayuno",
+      "Ingredientes para el desayuno ",
       "Transporte en lancha",
       "Kayak y paddle",
-      "WiFi"
+      "WiFi Starlink y TV con Netflix ",
+      "Cocina dotada y BBQ a gas",
+      "Malla catamarán"
     ]
   },
   "disfrutar": {
