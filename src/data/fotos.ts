@@ -88,11 +88,15 @@ export const titulos = {
   reserva: fondo(reservaJson.fondo, 'casa-noche-luces.jpg', 0.625, 0.5),
 } satisfies Record<string, FotoTitulo>;
 
+// la primera foto de La casa es un carrusel: tantas fotos como se carguen en el panel
+const fotosCarrusel = (casaJson.carrusel ?? [])
+  .filter((f) => f?.foto)
+  .map((f) => ({ src: foto(f.foto, 'cama-penol.jpg'), alt: texto(f.descripcion, 'La casa por dentro y por fuera.') }));
+
 export const casa = {
-  interior: {
-    src: foto(casaJson.fotoGrande?.foto, 'cama-penol.jpg'),
-    alt: texto(casaJson.fotoGrande?.descripcion, 'El interior de la casa.'),
-  },
+  carrusel: fotosCarrusel.length
+    ? fotosCarrusel
+    : [{ src: foto('', 'cama-penol.jpg'), alt: 'El interior de la casa.' }],
   estructura: {
     src: foto(casaJson.fotoChica?.foto, 'living-cocina.jpg'),
     alt: texto(casaJson.fotoChica?.descripcion, 'La sala de la casa.'),

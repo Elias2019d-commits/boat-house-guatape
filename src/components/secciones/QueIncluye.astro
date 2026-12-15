@@ -4,7 +4,6 @@ import TituloAgua from '../TituloAgua.astro';
 import Icono from '../Icono.astro';
 import { titulos, incluyeItems } from '../../data/fotos';
 import contenido from '../../data/contenido/incluye.json';
-import general from '../../data/contenido/general.json';
 
 type NombreIcono = Parameters<typeof Icono>[0]['nombre'];
 const iconos = ['lancha', 'jacuzzi', 'kayak', 'paddle', 'malla', 'bbq', 'cocina', 'wifi', 'parlante', 'cama', 'minibar', 'reloj'];
@@ -17,27 +16,13 @@ const incluye = incluyeItems
   <TituloAgua foto={titulos.incluye} texto={contenido.titulo} id="titulo-incluye" alto="72svh" />
 
   <div class="marco seccion__cuerpo incluye">
-    <div class="incluye__intro" data-revelar="grupo">
-      <p class="sub" data-emerge>{contenido.subtitulo}</p>
-      <dl class="horarios">
-        <div>
-          <dt>Check-in</dt>
-          <dd>{general.checkin}</dd>
+    {
+      contenido.adicional && (
+        <div class="incluye__intro" data-revelar="grupo">
+          <p class="adicional">{contenido.adicional}</p>
         </div>
-        <div>
-          <dt>Check-out</dt>
-          <dd>{general.checkout}</dd>
-        </div>
-      </dl>
-      {
-        contenido.adicional && (
-          <p class="adicional">
-            <Icono nombre="minibar" />
-            <span>{contenido.adicional}</span>
-          </p>
-        )
-      }
-    </div>
+      )
+    }
 
     <!-- recorrido: al bajar por la lista, cada ítem se ilumina y la foto cambia -->
     <div class="escenario" data-escenario>
@@ -97,47 +82,15 @@ const incluye = incluyeItems
     align-content: start;
   }
 
-  .incluye__intro .sub {
-    color: var(--embalse);
-  }
-
-  .horarios {
-    display: flex;
-    gap: var(--s-7);
-    margin: 0;
-  }
-
-  .horarios dt {
-    font-size: var(--t-detalle);
-    color: var(--embalse);
-  }
-
-  .horarios dd {
-    margin: 0;
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: var(--t-sub);
-    line-height: 1.2;
-    color: var(--noche);
-    font-variant-numeric: lining-nums;
-  }
-
+  /* un cuadro ancho y bajo, de lado a lado */
   .adicional {
-    display: flex;
-    gap: var(--s-3);
-    align-items: start;
-    max-width: 30ch;
-    padding: var(--s-4) var(--s-5);
+    margin: 0;
+    padding: var(--s-5) var(--s-6);
     background: var(--tarjeta);
     border-radius: var(--r-foto);
     color: var(--teca);
     font-size: var(--t-detalle);
-    line-height: 1.5;
-  }
-
-  .adicional :global(.icono) {
-    flex: none;
-    margin-top: -2px;
+    line-height: 1.55;
   }
 
   /* ---------- escenario ---------- */
@@ -314,10 +267,10 @@ const incluye = incluyeItems
   }
 
   @media (min-width: 1000px) {
-    .incluye__intro {
-      grid-template-columns: 1fr auto auto;
-      align-items: end;
-      column-gap: var(--s-8);
+    .adicional {
+      padding: var(--s-5) var(--s-7);
+      font-size: 1rem;
+      text-align: center;
     }
 
     .escenario {

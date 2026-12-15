@@ -42,10 +42,12 @@
     ],
     "cierre": "¡Tú eliges cómo disfrutar la experiencia!"
   },
-  "fotoGrande": {
-    "foto": "src/assets/fotos/IMG_0567.jpeg",
-    "descripcion": "La vista que tiene nuestro jacuzzy "
-  },
+  "carrusel": [
+    {
+      "foto": "src/assets/fotos/IMG_0567.jpeg",
+      "descripcion": "La vista que tiene nuestro jacuzzy "
+    }
+  ],
   "fotoChica": {
     "foto": "src/assets/fotos/living-cocina.jpg",
     "descripcion": "La sala con el mini-bar y las puertas de vidrio abiertas hacia el comedor de la cubierta."

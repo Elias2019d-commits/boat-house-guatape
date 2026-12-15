@@ -178,7 +178,11 @@ content:
               - { name: titulo, label: Título, type: string, required: true }
               - { name: texto, label: Texto, type: text }
           - { name: cierre, label: Frase final, type: string }
-      - { name: fotoGrande, component: fotoConDescripcion, label: Foto grande }
+      - name: carrusel
+        label: Carrusel de fotos
+        description: La foto grande de La casa. Se pasan con las flechas o deslizando; si dejas una sola, se ve fija. Arrastra para cambiar el orden.
+        component: fotoConDescripcion
+        list: { min: 1 }
       - { name: fotoChica, component: fotoConDescripcion, label: Foto chica }
 
   - name: incluye
@@ -189,7 +193,6 @@ content:
     fields:
       - { name: titulo, label: Título, type: string }
       - { name: fondo, component: fondo, label: Foto de fondo del título }
-      - { name: subtitulo, label: Subtítulo, type: string }
       - name: items
         label: Lo que incluye
         description: Arrastra para cambiar el orden. Cada uno muestra su foto cuando se pasa por encima.
@@ -223,8 +226,8 @@ content:
             type: string
             hidden: true
       - name: adicional
-        label: Texto de lo que se cobra aparte
-        description: Si lo dejas vacío, no se muestra.
+        label: Cuadro de texto
+        description: El cuadro que va arriba de la lista. Si lo dejas vacío, no se muestra.
         type: string
 
   - name: agua

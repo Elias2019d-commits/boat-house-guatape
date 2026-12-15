@@ -109,16 +109,53 @@ const disItems = dis.items
       </div>
     </div>
 
-    <figure class="casa__foto casa__foto--grande" data-revelar="foto">
-      <Picture
-        src={casa.interior.src}
-        alt={casa.interior.alt}
-        formats={['avif', 'webp']}
-        widths={[600, 900, 1200, 1600, 2000]}
-        sizes="(min-width: 900px) 50vw, 100vw"
-        quality={80}
-      />
-    </figure>
+    <div
+      class="casa__foto casa__foto--grande carrusel"
+      data-revelar="foto"
+      data-carrusel
+      role="group"
+      aria-roledescription="carrusel"
+      aria-label="Fotos de la casa"
+    >
+      <ul class="carrusel__pista" data-pista tabindex="0" aria-label="Fotos de la casa">
+        {
+          casa.carrusel.map((f, i) => (
+            <li
+              class="carrusel__diapo"
+              role="group"
+              aria-roledescription="diapositiva"
+              aria-label={`${i + 1} de ${casa.carrusel.length}`}
+            >
+              <Picture
+                src={f.src}
+                alt={f.alt}
+                formats={['avif', 'webp']}
+                widths={[600, 900, 1200, 1600]}
+                sizes="(min-width: 900px) 50vw, 100vw"
+                quality={80}
+              />
+            </li>
+          ))
+        }
+      </ul>
+      {
+        casa.carrusel.length > 1 && (
+          <>
+            <button type="button" class="carrusel__flecha carrusel__flecha--ant" data-ant aria-label="Foto anterior">
+              <Icono nombre="flecha" tam={20} />
+            </button>
+            <button type="button" class="carrusel__flecha carrusel__flecha--sig" data-sig aria-label="Foto siguiente">
+              <Icono nombre="flecha" tam={20} />
+            </button>
+            <div class="carrusel__puntos">
+              {casa.carrusel.map((_, i) => (
+                <button type="button" class="carrusel__punto" data-punto aria-label={`Ir a la foto ${i + 1}`} />
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
     <figure class="casa__foto casa__foto--chica" data-revelar="foto" style="--retraso:200ms">
       <Picture
         src={casa.estructura.src}
@@ -451,6 +488,127 @@ const disItems = dis.items
     width: 100%;
   }
 
+  /* ---------- carrusel de la foto grande ---------- */
+  .carrusel {
+    position: relative;
+  }
+
+  .carrusel__pista {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .carrusel__pista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carrusel__pista:focus-visible {
+    outline: 2px solid var(--ocaso);
+    outline-offset: -2px;
+  }
+
+  .carrusel__diapo {
+    flex: 0 0 100%;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .carrusel__diapo :global(picture),
+  .carrusel__diapo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .carrusel__diapo :global(img) {
+    object-fit: cover;
+  }
+
+  .carrusel__flecha {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(19 32 29 / 0.55);
+    color: var(--espuma);
+    cursor: pointer;
+    transition:
+      opacity var(--d-corta) var(--ease-out),
+      transform var(--d-toque) var(--ease-out);
+  }
+
+  .carrusel__flecha:active {
+    transform: scale(0.94);
+  }
+
+  .carrusel__flecha:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .carrusel__flecha--ant {
+    left: var(--s-3);
+  }
+
+  .carrusel__flecha--sig {
+    right: var(--s-3);
+  }
+
+  .carrusel__flecha--sig :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .carrusel__puntos {
+    position: absolute;
+    inset: auto 0 var(--s-3);
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+  }
+
+  /* el punto se ve chico y el toque es de 24 px */
+  .carrusel__punto {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .carrusel__punto::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.55);
+    box-shadow: 0 0 0 1px rgb(19 32 29 / 0.25);
+    transition: background var(--d-corta) var(--ease-out), transform var(--d-corta) var(--ease-out);
+  }
+
+  .carrusel__punto[aria-current='true']::after {
+    background: var(--espuma);
+    transform: scale(1.25);
+  }
+
   .casa__foto--chica {
     width: 72%;
     justify-self: end;
@@ -503,4 +661,43 @@ const disItems = dis.items
       tarjeta.style.setProperty('--ry', '0deg');
     });
   }
+</script>
+
+<script>
+  // carrusel de La casa: deslizar o usar las flechas y los puntos
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((carrusel) => {
+    const pista = carrusel.querySelector<HTMLElement>('[data-pista]');
+    const puntos = [...carrusel.querySelectorAll<HTMLButtonElement>('[data-punto]')];
+    const ant = carrusel.querySelector<HTMLButtonElement>('[data-ant]');
+    const sig = carrusel.querySelector<HTMLButtonElement>('[data-sig]');
+    if (!pista || !puntos.length) return;
+
+    const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    const ir = (i: number) => {
+      const k = Math.max(0, Math.min(puntos.length - 1, i));
+      pista.scrollTo({ left: k * pista.clientWidth, behavior: reducir.matches ? 'auto' : 'smooth' });
+    };
+    const marcar = () => {
+      const i = actual();
+      puntos.forEach((p, k) => p.setAttribute('aria-current', String(k === i)));
+      if (ant) ant.disabled = i <= 0;
+      if (sig) sig.disabled = i >= puntos.length - 1;
+    };
+
+    let cuadro = 0;
+    pista.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(cuadro);
+        cuadro = requestAnimationFrame(marcar);
+      },
+      { passive: true },
+    );
+    ant?.addEventListener('click', () => ir(actual() - 1));
+    sig?.addEventListener('click', () => ir(actual() + 1));
+    puntos.forEach((p, k) => p.addEventListener('click', () => ir(k)));
+    addEventListener('resize', marcar);
+    marcar();
+  });
 </script>
