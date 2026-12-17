@@ -1,7 +1,7 @@
 ---
 /**
- * Botón flotante de reservar en celular. Va abajo a la izquierda para no tapar
- * el botón de WhatsApp del sistema. Aparece al pasar la portada y se oculta
+ * Botón flotante de reservar en celular. Va abajo a la derecha: a la izquierda
+ * está el botón de WhatsApp (BotonWhatsApp). Aparece al pasar la portada y se oculta
  * mientras la reserva está a la vista.
  */
 ---
@@ -11,8 +11,8 @@
 <style>
   .flotante {
     position: fixed;
-    left: var(--gutter);
-    bottom: calc(var(--s-4) + env(safe-area-inset-bottom));
+    right: var(--gutter);
+    bottom: calc(var(--s-4) + env(safe-area-inset-bottom) + 4px);
     z-index: 30;
     min-height: 48px;
     padding-inline: var(--s-6);
