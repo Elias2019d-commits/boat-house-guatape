@@ -7,7 +7,7 @@
     {
       "id": "noche",
       "nombre": "La noche en Boat House",
-      "resumen": "Todo lo que incluye la casa: lancha, jacuzzi, kayak, paddle board y cocina dotada.",
+      "resumen": "Disfruta una noche en Boat House con todo lo necesario para una estadía especial: alojamiento, lancha, jacuzzi, kayak, paddle board y cocina dotada.",
       "semana": 550000,
       "finde": 700000,
       "foto": "src/assets/fotos/casa-canoa.jpg",
@@ -16,18 +16,18 @@
     {
       "id": "extreme",
       "nombre": "Boat House | Jet Ski Experience",
-      "resumen": "Una noche de alojamiento y una hora de jet ski de alto cilindraje con sonido. ",
+      "resumen": "Una noche de alojamiento y una hora de experiencia en jet ski de alto cilindraje con sonido.",
       "detalle": "Jet ski con motor 1630, de @nauticaguatape.",
       "semana": 860000,
       "finde": 1010000,
-      "foto": "src/assets/fotos/IMG_8342.jpeg",
+      "foto": "src/assets/fotos/IMG_2881.jpeg",
       "descripcionFoto": "Jet ski de alto cilindraje de náutica guatapé "
     },
     {
       "id": "sorpresa",
       "todo": "TODO(clienta): precio del plan Sorpresa.",
       "nombre": "Boat house | Wake board experience ",
-      "resumen": "Una noche sobre el agua y una experiencia de wakeboard para disfrutar Guatapé al máximo.\n\nIncluye una hora de actividad en lancha de lujo.",
+      "resumen": "Una noche de alojamiento y una experiencia de wakeboard para disfrutar Guatapé de una manera diferente. Incluye una hora de actividad en lancha de lujo.",
       "semana": 760000,
       "finde": 910000,
       "foto": "src/assets/fotos/IMG_2509.jpeg",
