@@ -56,6 +56,10 @@
       "descripcion": "La vista desde la cama "
     },
     {
+      "foto": "src/assets/fotos/IMG_0917.jpeg",
+      "descripcion": "Terraza privada de Boat House con acceso directo al agua, ideal para disfrutar de las actividades náuticas y contemplar el paisaje de Guatapé."
+    },
+    {
       "foto": "src/assets/fotos/IMG_2874.jpeg",
       "descripcion": "Comedor de boat house, con la piedra de peñol de fondo"
     },
@@ -70,6 +74,14 @@
     {
       "foto": "src/assets/fotos/video-noche.jpg",
       "descripcion": "Boat house de noche, una pareja disfrutando de la experiencia y la calma de la noche "
+    },
+    {
+      "foto": "src/assets/fotos/IMG_0559.jpeg",
+      "descripcion": "Una huésped disfrutando de un atardecer en boat house "
+    },
+    {
+      "foto": "src/assets/fotos/IMG_0983.jpeg",
+      "descripcion": "Jacuzzi privado al aire libre, con cómodos asientos y una vista panorámica al agua, ideal para disfrutar de momentos de descanso y relajación."
     }
   ],
   "fotoChica": {
