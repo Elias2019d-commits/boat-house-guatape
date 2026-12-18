@@ -8,10 +8,10 @@
   },
   "notaPrecios": "Precios para 2 personas, por noche. La noche se cobra según el día en que empieza: de lunes a jueves es tarifa de semana; viernes, sábado y domingo, de fin de semana.",
   "ocasiones": [
-    "aniversario",
-    "cumpleaños",
-    "pedida",
-    "solo porque sí"
+    "Cumpleaños",
+    "Aniversario",
+    "Pedida",
+    "Otra ocasión especial"
   ],
   "privacidad": "La web no cobra ni guarda datos: la reserva se confirma por WhatsApp, como hoy."
 }
