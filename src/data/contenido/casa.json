@@ -46,6 +46,18 @@
     {
       "foto": "src/assets/fotos/IMG_0567.jpeg",
       "descripcion": "La vista que tiene nuestro jacuzzy "
+    },
+    {
+      "foto": "src/assets/fotos/IMG_2901.jpeg",
+      "descripcion": "Boat house desde el primero nivel, con vista a la represa de guatapé "
+    },
+    {
+      "foto": "src/assets/fotos/IMG_1504.jpeg",
+      "descripcion": "La vista desde la cama "
+    },
+    {
+      "foto": "src/assets/fotos/IMG_2874.jpeg",
+      "descripcion": "Comedor de boat house, con la piedra de peñol de fondo"
     }
   ],
   "fotoChica": {
