@@ -69,6 +69,12 @@
       "foto": "src/assets/fotos/cama-penol.jpg",
       "descripcion": "La cama queen frente a los ventanales y el Peñol.",
       "encuadre": "50% 62%"
+    },
+    {
+      "icono": "cocina",
+      "texto": "Desayuno: productos incluidos",
+      "foto": "src/assets/fotos/1bc36742-b893-46ec-922c-b3be5d49fdee.jpeg",
+      "descripcion": "Un desayuno en boat house, ingredientes incluidos, huevo, salchicha, caja de Milo, mantequilla "
     }
   ],
   "adicional": "Para reservar tu experiencia en Boat House, consulta la disponibilidad de la fecha que deseas y realiza un abono del 50 % para confirmar tu estadía. ¡No esperes más para vivir una experiencia única sobre el agua!  Reserva ahora y comienza a planear tu escapada."
