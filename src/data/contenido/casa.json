@@ -82,6 +82,14 @@
     {
       "foto": "src/assets/fotos/IMG_0983.jpeg",
       "descripcion": "Jacuzzi privado al aire libre, con cómodos asientos y una vista panorámica al agua, ideal para disfrutar de momentos de descanso y relajación."
+    },
+    {
+      "foto": "src/assets/fotos/IMG_9432.jpeg",
+      "descripcion": "Atardecer en la represa de guatapé "
+    },
+    {
+      "foto": "src/assets/fotos/IMG_6667.jpeg",
+      "descripcion": "El interior de boat house"
     }
   ],
   "fotoChica": {
